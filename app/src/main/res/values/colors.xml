@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Yaprak paleti -->
+    <color name="limon">#DFE6B0</color>
+    <color name="toz_mor">#A091A3</color>
+    <color name="lime">#B6C648</color>
+    <color name="erik">#543A55</color>
+    <color name="patlican">#260729</color>
+
+    <!-- Paletten türetilen açık ve koyu tonlar -->
+    <color name="yaprak_zemin">#F3F5E4</color>
+    <color name="lime_acik">#EEF3CF</color>
+    <color name="lime_koyu">#6F8219</color>
+    <color name="erik_acik">#EDE6EE</color>
+    <color name="beyaz">#FFFFFF</color>
+    <color name="gri">#6F5E72</color>
+    <color name="cizgi">#E2E5CF</color>
+
+    <!-- Kart durumları -->
+    <color name="durum_biliyorum">#6F8219</color>
+    <color name="durum_emin_degil">#A091A3</color>
+    <color name="durum_bilmiyorum">#8C2F5B</color>
+    <color name="durum_gorulmedi">#E2E5CF</color>
+</resources>

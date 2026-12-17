@@ -1,0 +1,64 @@
+<resources>
+    <!-- Yaprak teması: açık yaprak zemini, erik ve lime vurgular -->
+    <style name="Base.Theme.MulakatProva" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/erik</item>
+        <item name="colorOnPrimary">@color/limon</item>
+        <item name="colorPrimaryContainer">@color/erik_acik</item>
+        <item name="colorOnPrimaryContainer">@color/patlican</item>
+        <item name="colorSecondary">@color/lime_koyu</item>
+        <item name="colorOnSecondary">@color/beyaz</item>
+        <!-- Alt menüde seçili sekmenin arkasındaki hap -->
+        <item name="colorSecondaryContainer">@color/lime_acik</item>
+        <item name="colorOnSecondaryContainer">@color/patlican</item>
+        <item name="colorTertiary">@color/lime</item>
+        <item name="android:colorBackground">@color/yaprak_zemin</item>
+        <item name="colorSurface">@color/beyaz</item>
+        <item name="colorOnSurface">@color/patlican</item>
+        <item name="colorOnSurfaceVariant">@color/gri</item>
+        <item name="colorOutline">@color/cizgi</item>
+    </style>
+
+    <style name="Theme.MulakatProva" parent="Base.Theme.MulakatProva" />
+
+    <!-- Ortak yazı stilleri -->
+    <style name="Yazi.SayfaBasligi" parent="">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/patlican</item>
+    </style>
+
+    <style name="Yazi.BolumBasligi" parent="">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/patlican</item>
+    </style>
+
+    <style name="Yazi.Govde" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/patlican</item>
+    </style>
+
+    <style name="Yazi.Aciklama" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/gri</item>
+    </style>
+
+    <!-- Erik zemin, limon yazı: ana düğme -->
+    <style name="Dugme.Ana" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/erik</item>
+        <item name="android:textColor">@color/limon</item>
+    </style>
+
+    <!-- Lime zemin, patlıcan yazı: vurgulu düğme -->
+    <style name="Dugme.Lime" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/lime</item>
+        <item name="android:textColor">@color/patlican</item>
+        <item name="iconTint">@color/patlican</item>
+    </style>
+</resources>

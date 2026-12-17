@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bugün ekranındaki kategori karolarının sütun sayısı: telefonda 2 -->
+    <integer name="karo_sutun">2</integer>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_bugun" android:icon="@drawable/ic_bugun" android:title="Bugün" />
+    <item android:id="@+id/menu_kartlar" android:icon="@drawable/ic_kartlar" android:title="Kartlar" />
+    <item android:id="@+id/menu_prova" android:icon="@drawable/ic_prova" android:title="Prova" />
+    <item android:id="@+id/menu_ajanda" android:icon="@drawable/ic_ajanda" android:title="Ajanda" />
+    <item android:id="@+id/menu_ilerleme" android:icon="@drawable/ic_ilerleme" android:title="İlerleme" />
+</menu>
