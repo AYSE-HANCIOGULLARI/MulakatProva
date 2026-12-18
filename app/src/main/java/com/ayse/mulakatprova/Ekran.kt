@@ -18,16 +18,21 @@ val TURKCE: Locale = Locale.forLanguageTag("tr-TR")
 
 // Ekranı kenardan kenara açar (durum çubuğu simgeleri koyu, zemin krem)
 // ve içeriği sistem çubuklarının altında kalmayacak şekilde kaydırır.
-fun AppCompatActivity.kenarlariAyarla(kok: View) {
-    enableEdgeToEdge(
-        statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-        navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-    )
+// koyu = true: koyu zeminli ekranlarda (prova) sistem simgeleri açık renk olur.
+fun AppCompatActivity.kenarlariAyarla(kok: View, koyu: Boolean = false) {
+    val stil = if (koyu) SystemBarStyle.dark(Color.TRANSPARENT)
+    else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+    enableEdgeToEdge(statusBarStyle = stil, navigationBarStyle = stil)
+    // Tasarım dosyasındaki kendi boşluğu korunur, sistem çubuklarının payı üstüne eklenir.
+    val sol = kok.paddingLeft
+    val ust = kok.paddingTop
+    val sag = kok.paddingRight
+    val alt = kok.paddingBottom
     ViewCompat.setOnApplyWindowInsetsListener(kok) { v, insets ->
         val bars = insets.getInsets(
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         )
-        v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+        v.setPadding(sol + bars.left, ust + bars.top, sag + bars.right, alt + bars.bottom)
         WindowInsetsCompat.CONSUMED
     }
 }

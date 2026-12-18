@@ -40,7 +40,7 @@ class TarihActivity : AppCompatActivity() {
         fun guncelle() {
             secenekTarih.isSelected = secilenTarih != null
             secenekBelliDegil.isSelected = belliDegil
-            secilenTarih?.let { txtSecilenTarih.text = kisaTarih(it) }
+            txtSecilenTarih.text = secilenTarih?.let { kisaTarih(it) } ?: "Takvimden mülakat gününü işaretle"
             btnBasla.isEnabled = secilenTarih != null || belliDegil
         }
 
@@ -51,13 +51,18 @@ class TarihActivity : AppCompatActivity() {
         guncelle()
 
         secenekTarih.setOnClickListener {
-            // Geçmiş günler seçilemesin
+            // Geçmiş günler seçilemesin; bugün seçilebilsin
+            val bugun = MaterialDatePicker.todayInUtcMilliseconds()
             val sinirlar = CalendarConstraints.Builder()
-                .setValidator(DateValidatorPointForward.now())
+                .setStart(bugun)
+                .setValidator(DateValidatorPointForward.from(bugun))
                 .build()
+            // Daha önce seçilen gün takvimde işaretli açılsın
+            val onceki = secilenTarih?.let { utcGunBasina(it) }
             val secici = MaterialDatePicker.Builder.datePicker()
                 .setTitleText("Mülakat tarihi")
                 .setCalendarConstraints(sinirlar)
+                .setSelection(if (onceki != null && onceki >= bugun) onceki else bugun)
                 .build()
             secici.addOnPositiveButtonClickListener { utcMillis ->
                 secilenTarih = yerelGunBasina(utcMillis)
@@ -82,6 +87,16 @@ class TarihActivity : AppCompatActivity() {
             }
             finish()
         }
+    }
+
+    // Kaydedilen yerel günü, tarih seçicinin beklediği UTC gece yarısına çevirir.
+    private fun utcGunBasina(yerelMillis: Long): Long {
+        val yerel = Calendar.getInstance()
+        yerel.timeInMillis = yerelMillis
+        val utc = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        utc.clear()
+        utc.set(yerel.get(Calendar.YEAR), yerel.get(Calendar.MONTH), yerel.get(Calendar.DAY_OF_MONTH))
+        return utc.timeInMillis
     }
 
     // Tarih seçici günü UTC gece yarısı olarak verir; bunu telefonun saat diliminde

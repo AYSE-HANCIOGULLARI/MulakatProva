@@ -2,6 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Prova: ön kamera ile yüz analizi, mikrofon ile konuşmayı yazıya dökme -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <!-- Android 11 ve üstünde ses tanıma servisini görebilmek için -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -35,6 +52,14 @@
             android:exported="false" />
         <activity
             android:name=".KartActivity"
+            android:exported="false" />
+        <!-- Ekran dönünce prova yarıda kesilmesin diye yeniden oluşturulmaz -->
+        <activity
+            android:name=".ProvaActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".ProvaSonucActivity"
             android:exported="false" />
     </application>
 

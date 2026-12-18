@@ -182,6 +182,18 @@ object SoruBankasi {
                     "val bir kez atanır (değişmez), var sonradan değiştirilebilir."),
                 s("Coroutine neden kullanılır?",
                     "Veri tabanı ve ağ gibi uzun işleri ana iş parçacığını kilitlemeden arka planda yapmak için.")
+            ),
+            "Vaka: canlıda çıkan hata" to listOf(
+                s("Uygulama canlıya çıktıktan sonra kullanıcılar giriş yapamıyor. İlk ne yaparsın?",
+                    "Önce etkiyi ölç (kaç kullanıcı, ne zamandan beri), ekibe haber ver, son yapılan değişikliği kontrol et; gerekirse geri al."),
+                s("Hatanın kaynağını nasıl bulursun?",
+                    "Logları ve hata kayıtlarını incele, hatayı test ortamında tekrar oluştur, son commit'leri karşılaştır."),
+                s("Hızlı çözüm mü, kalıcı çözüm mü? Nasıl karar verirsin?",
+                    "Kullanıcıyı hemen kurtaracak geçici çözümü uygula, ardından kök nedeni bulup kalıcı düzeltmeyi planla."),
+                s("Müşteriye ve yöneticine durumu nasıl anlatırsın?",
+                    "Teknik detaya boğmadan ne olduğunu, etkisini, ne yaptığını ve tahmini çözüm süresini açıkça söyle."),
+                s("Aynı hatanın tekrar olmaması için ne yaparsın?",
+                    "Bu durumu yakalayan bir test yaz, canlıya çıkış kontrol listesini güncelle ve ekiple kısa bir değerlendirme yap.")
             )
         ),
         "Veri analizi" to mapOf(

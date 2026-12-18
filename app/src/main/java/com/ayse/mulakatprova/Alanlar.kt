@@ -37,7 +37,8 @@ object Alanlar {
     val teknikKonular = mapOf(
         "Yazılım geliştirme" to listOf(
             "Nesne yönelimli programlama", "Veri tabanı ve SQL", "Web ve API",
-            "Git ve yazılım süreci", "Veri yapıları ve algoritma", "Android ve Kotlin"
+            "Git ve yazılım süreci", "Veri yapıları ve algoritma", "Android ve Kotlin",
+            "Vaka: canlıda çıkan hata"
         ),
         "Veri analizi" to listOf(
             "SQL sorguları", "Excel ve pivot", "İstatistik temelleri",

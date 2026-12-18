@@ -52,4 +52,13 @@ dependencies {
 
     // Activity ve Fragment içinde lifecycleScope kullanımı
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
+
+    // CameraX: provada ön kamera görüntüsü ve kare analizi
+    implementation("androidx.camera:camera-core:1.4.2")
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+
+    // ML Kit yüz algılama: model uygulamanın içindedir, internet gerekmez
+    implementation("com.google.mlkit:face-detection:16.1.7")
 }

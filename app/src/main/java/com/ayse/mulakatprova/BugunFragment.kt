@@ -121,10 +121,10 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
             kalan == null -> "· tarih belli değil"
             kalan < 0 -> "· mülakat tarihi geçti"
             kalan == 0 -> "· mülakat bugün"
-            else -> "· mülakata $kalan gün"
+            else -> "· $kalan gün kaldı"
         }
         v.findViewById<TextView>(R.id.hapTarih).text =
-            if (kalan == null || kalan < 0) "Tarih ekle" else kisaTarih(Tercihler.mulakatTarihi(ctx))
+            if (kalan == null || kalan < 0) "Tarih seç" else java.text.SimpleDateFormat("d MMM", TURKCE).format(java.util.Date(Tercihler.mulakatTarihi(ctx)))
 
         // Seri ve hazırlık listesi hapları
         v.findViewById<TextView>(R.id.hapSeri).text = "Seri ${Tercihler.seri(ctx)} gün"

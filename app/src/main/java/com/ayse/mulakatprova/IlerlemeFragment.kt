@@ -41,6 +41,54 @@ class IlerlemeFragment : Fragment(R.layout.fragment_ilerleme) {
             kategorileriGoster(v, alan, sorular)
             dagilimiGoster(v, sorular)
             konulariGoster(v, alan, sorular)
+            provalariGoster(v, MulakatDatabase.getir(ctx).provaDao().tumProvalar())
+        }
+    }
+
+    // Son 7 provanın puanı çubuk grafikle; 70 ve üstü lime, altı toz mor, en yenisi erik
+    private fun provalariGoster(v: View, tumProvalar: List<ProvaSonucu>) {
+        val ctx = context ?: return
+        val provalar = tumProvalar.take(7).reversed() // en eski solda
+        val grafik = v.findViewById<LinearLayout>(R.id.provaGrafigi)
+        grafik.removeAllViews()
+        v.findViewById<View>(R.id.txtProvaGrafikYok).visibility = if (provalar.isEmpty()) View.VISIBLE else View.GONE
+        v.findViewById<TextView>(R.id.txtProvaOrtalama).text =
+            if (provalar.isEmpty()) "" else "Ortalama ${provalar.sumOf { it.puan } / provalar.size}"
+
+        val enYuksek = ctx.dp(80)
+        val gun = SimpleDateFormat("d/M", TURKCE)
+        provalar.forEachIndexed { i, p ->
+            val sutun = LinearLayout(ctx)
+            sutun.orientation = LinearLayout.VERTICAL
+            sutun.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
+            sutun.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+
+            val deger = TextView(ctx)
+            deger.text = "${p.puan}"
+            deger.textSize = 11f
+            deger.setTextColor(ContextCompat.getColor(ctx, R.color.gri))
+            sutun.addView(deger)
+
+            val cubuk = View(ctx)
+            val cp = LinearLayout.LayoutParams(ctx.dp(20), maxOf(ctx.dp(8), enYuksek * p.puan / 100))
+            cp.topMargin = ctx.dp(2)
+            cubuk.layoutParams = cp
+            cubuk.setBackgroundResource(R.drawable.bg_ikon_kutu)
+            val renk = when {
+                i == provalar.size - 1 -> R.color.erik
+                p.puan >= 70 -> R.color.lime
+                else -> R.color.toz_mor
+            }
+            cubuk.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, renk))
+            sutun.addView(cubuk)
+
+            val ad = TextView(ctx)
+            ad.text = gun.format(java.util.Date(p.tarih))
+            ad.textSize = 11f
+            ad.setPadding(0, ctx.dp(4), 0, 0)
+            ad.setTextColor(ContextCompat.getColor(ctx, R.color.gri))
+            sutun.addView(ad)
+            grafik.addView(sutun)
         }
     }
 

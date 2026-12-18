@@ -110,6 +110,8 @@ object Tercihler {
         val tarih = mulakatTarihi(context)
         if (tarih == TARIH_YOK) return null
         val fark = tarih - bugununBaslangici()
-        return Math.floorDiv(fark, 24L * 60 * 60 * 1000).toInt()
+        // Yarım gün eklenir: yaz saati gibi 1 saatlik kaymalarda gün sayısı şaşmasın
+        val gun = 24L * 60 * 60 * 1000
+        return Math.floorDiv(fark + gun / 2, gun).toInt()
     }
 }

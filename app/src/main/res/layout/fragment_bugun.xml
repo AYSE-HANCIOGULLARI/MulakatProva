@@ -60,8 +60,25 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/gri"
                 android:textSize="15sp" />
+
+            <!-- Mülakat tarihi: dokununca tarih ekranı açılır -->
+            <TextView
+                android:id="@+id/hapTarih"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_hap_lime"
+                android:drawablePadding="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/patlican"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_takvim"
+                app:drawableTint="@color/lime_koyu" />
         </LinearLayout>
 
         <!-- Bölüm seçici: Yazılım / Yönetim / CV -->
@@ -273,16 +290,6 @@
                         android:textColor="@color/erik"
                         android:textSize="13sp" />
 
-                    <TextView
-                        android:id="@+id/hapTarih"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_secim_bos"
-                        android:gravity="center"
-                        android:paddingHorizontal="14dp"
-                        android:textColor="@color/erik"
-                        android:textSize="13sp" />
                 </LinearLayout>
             </HorizontalScrollView>
         </LinearLayout>

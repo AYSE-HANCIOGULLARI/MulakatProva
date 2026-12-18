@@ -124,6 +124,55 @@
                 android:orientation="horizontal" />
         </LinearLayout>
 
+        <!-- Prova puanları: son 7 prova, en yenisi sağda -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_kart"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Prova puanları"
+                    android:textColor="@color/patlican"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtProvaOrtalama"
+                    style="@style/Yazi.Aciklama"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtProvaGrafikYok"
+                style="@style/Yazi.Aciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Prova yaptıkça puanların burada görünür."
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/provaGrafigi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="bottom"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
         <!-- Kategorilere göre bilinen kart oranı -->
         <LinearLayout
             android:id="@+id/kategoriCubuklari"

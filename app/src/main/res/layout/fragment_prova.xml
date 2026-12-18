@@ -91,7 +91,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Görüşme odası hazırlanıyor"
+                android:text="Görüşme odası hazır"
                 android:textColor="@color/yaprak_zemin"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -120,12 +120,39 @@
                 app:iconTint="@color/patlican" />
         </LinearLayout>
 
+        <!-- Geçmiş provalar (dokununca sonucu açılır) -->
         <TextView
             style="@style/Yazi.BolumBasligi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
-            android:text="Provada neler ölçülecek" />
+            android:text="Son provalar" />
+
+        <TextView
+            android:id="@+id/txtProvaYok"
+            style="@style/Yazi.Aciklama"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Henüz prova yapmadın. İlk provan bittiğinde sonucu burada görünür."
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/provaListesi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_kart"
+            android:orientation="vertical"
+            android:paddingVertical="6dp"
+            android:visibility="gone" />
+
+        <TextView
+            style="@style/Yazi.BolumBasligi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="Provada neler ölçülür" />
 
         <LinearLayout
             android:id="@+id/olcumListesi"

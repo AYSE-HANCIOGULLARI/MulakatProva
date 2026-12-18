@@ -7,14 +7,15 @@ import androidx.room.RoomDatabase
 
 // Veri tabanındaki tabloları ve şema sürümünü belirler.
 @Database(
-    entities = [Soru::class],
-    version = 2,
+    entities = [Soru::class, ProvaSonucu::class, ProvaCevap::class],
+    version = 3,
     exportSchema = false
 )
 abstract class MulakatDatabase : RoomDatabase() {
 
     // DAO nesnesine erişim sağlar.
     abstract fun soruDao(): SoruDao
+    abstract fun provaDao(): ProvaDao
 
     companion object {
         @Volatile
