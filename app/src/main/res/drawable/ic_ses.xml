@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hoparlör simgesi: soruyu sesli okut -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4,9H8L13,5V19L8,15H4Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M16,9.5C17.2,10.8 17.2,13.2 16,14.5M18.5,7C21,9.6 21,14.4 18.5,17"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+</vector>

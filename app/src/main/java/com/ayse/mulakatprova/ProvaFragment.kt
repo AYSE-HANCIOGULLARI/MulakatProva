@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -19,9 +20,13 @@ class ProvaFragment : Fragment(R.layout.fragment_prova) {
         super.onViewCreated(view, savedInstanceState)
         val alan = Tercihler.alan(requireContext()) ?: ""
 
-        view.findViewById<TextView>(R.id.txtProvaAlt).text = "$alan · 4 soru · yaklaşık 10 dakika"
+        view.findViewById<TextView>(R.id.txtProvaAlt).text = "$alan · 10 soru · yaklaşık 15 dakika"
         view.findViewById<View>(R.id.btnProva).setOnClickListener {
             startActivity(Intent(requireContext(), ProvaActivity::class.java))
+        }
+        view.findViewById<View>(R.id.btnTumunuSil).setOnClickListener { tumunuSilmeyiSor() }
+        view.findViewById<View>(R.id.satirSesliMulakat).setOnClickListener {
+            startActivity(Intent(requireContext(), GorusmeActivity::class.java))
         }
 
         val liste = view.findViewById<LinearLayout>(R.id.olcumListesi)
@@ -49,22 +54,41 @@ class ProvaFragment : Fragment(R.layout.fragment_prova) {
         return satir
     }
 
-    // En yeni 5 prova; dokununca sonuç ekranı açılır
+    // Bütün provaları siler (onay alınır)
+    private fun tumunuSilmeyiSor() {
+        val ctx = requireContext()
+        MaterialAlertDialogBuilder(ctx)
+            .setTitle("Bütün provalar silinsin mi?")
+            .setMessage("Kaydedilmiş bütün provalar ve cevapları kalıcı olarak silinecek. Kartlardaki ilerlemen silinmez.")
+            .setNegativeButton("Vazgeç", null)
+            .setPositiveButton("Hepsini sil") { _, _ ->
+                viewLifecycleOwner.lifecycleScope.launch {
+                    val dao = MulakatDatabase.getir(ctx).provaDao()
+                    dao.tumCevaplariSil()
+                    dao.tumProvalariSil()
+                    provalariGoster()
+                }
+            }
+            .show()
+    }
+
+    // Kaydedilmiş provalar (en yeni üstte); dokununca sonuç ekranı açılır
     private fun provalariGoster() {
         val v = view ?: return
         val ctx = requireContext()
         viewLifecycleOwner.lifecycleScope.launch {
-            val provalar = MulakatDatabase.getir(ctx).provaDao().tumProvalar().take(5)
+            val provalar = MulakatDatabase.getir(ctx).provaDao().tumProvalar()
             val liste = v.findViewById<LinearLayout>(R.id.provaListesi)
             liste.removeAllViews()
             liste.visibility = if (provalar.isEmpty()) View.GONE else View.VISIBLE
             v.findViewById<View>(R.id.txtProvaYok).visibility = if (provalar.isEmpty()) View.VISIBLE else View.GONE
+            v.findViewById<View>(R.id.btnTumunuSil).visibility = if (provalar.isEmpty()) View.GONE else View.VISIBLE
 
             val bicim = SimpleDateFormat("d MMM, HH:mm", TURKCE)
             provalar.forEach { p ->
                 val satir = satirOlustur(
                     liste, R.drawable.ic_ilerleme,
-                    "${p.puan} puan · ${bicim.format(Date(p.tarih))}",
+                    (if (p.puan < 0) "Cevap okunamadı" else "${p.puan} puan") + " · ${bicim.format(Date(p.tarih))}",
                     MulakatAi.puanYorumu(p.puan)
                 )
                 satir.setOnClickListener {

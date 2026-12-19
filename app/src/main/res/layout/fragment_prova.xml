@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Görüşmeci 4 soru sorar; sen sesli cevaplarsın. Konuşmanı ve kameradaki duruşunu değerlendirip geri bildirim verir."
+            android:text="Görüşmeci gerçek bir mülakat sırasıyla 10 soru sorar; sen sesli cevaplarsın. Konuşmanı ve kameradaki duruşunu değerlendirip geri bildirim verir."
             android:textSize="15sp" />
 
         <!-- Görüşme odası kartı -->
@@ -35,52 +35,12 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-                    <View
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:background="@drawable/bg_daire_cizgi"
-                        android:backgroundTint="@color/lime" />
-
-                    <View
-                        android:layout_width="48dp"
-                        android:layout_height="64dp"
-                        android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_hap_zemin"
-                        android:backgroundTint="@color/lime" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="36dp"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-                    <View
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:background="@drawable/bg_daire_cizgi"
-                        android:backgroundTint="@color/toz_mor" />
-
-                    <View
-                        android:layout_width="48dp"
-                        android:layout_height="64dp"
-                        android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_hap_zemin"
-                        android:backgroundTint="@color/toz_mor" />
-                </LinearLayout>
-            </LinearLayout>
+            <!-- Görüşmeci ve aday: bir erkek, bir kadın -->
+            <ImageView
+                android:layout_width="160dp"
+                android:layout_height="112dp"
+                android:contentDescription="Görüşme odası"
+                android:src="@drawable/ic_gorusme_odasi" />
 
             <View
                 android:layout_width="180dp"
@@ -120,13 +80,84 @@
                 app:iconTint="@color/patlican" />
         </LinearLayout>
 
+        <!-- Yapay zekâ ile sesli mülakat -->
+        <LinearLayout
+            android:id="@+id/satirSesliMulakat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_kart"
+            android:backgroundTint="@color/lime"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="18dp">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_daire_erik"
+                android:backgroundTint="@color/patlican"
+                android:contentDescription="Sesli mülakat"
+                android:padding="11dp"
+                android:src="@drawable/ic_mesaj"
+                app:tint="@color/lime" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Yapay zekâ ile sesli mülakat"
+                    android:textColor="@color/patlican"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Görüşmeci soruyu sesli sorar, cevabına göre devam eder"
+                    android:textColor="@color/lime_koyu"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="Aç"
+                android:src="@drawable/ic_ileri"
+                app:tint="@color/patlican" />
+        </LinearLayout>
+
         <!-- Geçmiş provalar (dokununca sonucu açılır) -->
-        <TextView
-            style="@style/Yazi.BolumBasligi"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
-            android:text="Son provalar" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Yazi.BolumBasligi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Provalarım" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTumunuSil"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tümünü sil"
+                android:textColor="@color/durum_bilmiyorum"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtProvaYok"

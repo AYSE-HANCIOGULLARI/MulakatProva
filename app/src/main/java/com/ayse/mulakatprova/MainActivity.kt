@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
         kenarlariAyarla(findViewById(R.id.main))
-        Tercihler.ilkAcilis(this) // deneme süresi ilk açılışta başlar
+        Hatirlatici.kur(this)     // mülakat hatırlatmaları güncel kalsın
 
         // Telefonda alt menü (BottomNavigationView), tablette yan şerit (NavigationRailView).
         // İkisi de NavigationBarView olduğu için aynı kodla yönetilir.

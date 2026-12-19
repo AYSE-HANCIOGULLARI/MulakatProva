@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Eski Firebase ayar dosyası GitHub'a gönderilmez
+google-services.json

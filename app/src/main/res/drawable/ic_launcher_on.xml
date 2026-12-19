@@ -1,10 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uygulama ikonu: gömlek yakası ve kravat. Zemin rengi ic_launcher_background (erik). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#DFE6B0" android:pathData="M54,30a9,9 0,0 1,9,9v16a9,9 0,0 1,-18,0V39a9,9 0,0 1,9,-9z" />
-    <path android:strokeColor="#DFE6B0" android:strokeWidth="4.5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M39,54a15,15 0,0 0,30,0" />
-    <path android:fillColor="#DFE6B0" android:pathData="M51.5,69h5v9h-5z" />
-    <path android:fillColor="#B6C648" android:pathData="M44,76h20v5H44z" />
+    <group
+        android:scaleX="0.75"
+        android:scaleY="0.75"
+        android:translateX="9"
+        android:translateY="8.25">
+        <!-- Yaka -->
+        <path
+            android:fillColor="#DFE6B0"
+            android:pathData="M34,22L60,44L86,22L92,42L60,52L28,42Z" />
+        <!-- Kravat düğümü -->
+        <path
+            android:fillColor="#B6C648"
+            android:pathData="M52,42H68L64,52H56Z" />
+        <!-- Kravat -->
+        <path
+            android:fillColor="#B6C648"
+            android:pathData="M56,52H64L72,88L60,100L48,88Z" />
+        <!-- Çizgiler -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M58,60L68,70M54,74L68,88"
+            android:strokeColor="#6F8219"
+            android:strokeLineCap="round"
+            android:strokeWidth="3" />
+    </group>
 </vector>

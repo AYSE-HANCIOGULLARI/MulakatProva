@@ -3,8 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Prova: ön kamera ile yüz analizi, mikrofon ile konuşmayı yazıya dökme -->
+    <!-- Yapay zekâ (Groq) geri bildirimi için -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Mülakat hatırlatması: bildirim göstermek ve telefon açılınca alarmı yeniden kurmak için -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature
         android:name="android.hardware.camera.front"
         android:required="false" />
@@ -16,6 +22,10 @@
     <queries>
         <intent>
             <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <!-- Görüşmecinin soruları sesli okuyabilmesi için (TextToSpeech) -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
 
@@ -61,6 +71,38 @@
         <activity
             android:name=".ProvaSonucActivity"
             android:exported="false" />
+        <activity
+            android:name=".GorusmeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".HikayelerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HikayeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RozetlerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NefesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".UyelikActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OdemeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <receiver
+            android:name=".HatirlatmaAlici"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

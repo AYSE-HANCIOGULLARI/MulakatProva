@@ -13,13 +13,10 @@
     tools:context=".GirisActivity">
 
     <ImageView
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:background="@drawable/bg_daire_lime"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
         android:contentDescription="Mülakat Prova"
-        android:padding="24dp"
-        android:src="@drawable/ic_prova"
-        app:tint="@color/patlican" />
+        android:src="@drawable/ic_launcher_on" />
 
     <TextView
         android:layout_width="wrap_content"

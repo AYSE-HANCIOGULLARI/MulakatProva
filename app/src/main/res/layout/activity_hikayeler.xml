@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- STAR hikâye defteri: kayıtlı hikâyelerin listesi -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/yaprak_zemin"
+    android:orientation="vertical"
+    tools:context=".HikayelerActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnGeri"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Geri"
+                    android:src="@drawable/ic_geri"
+                    app:tint="@color/patlican" />
+
+                <TextView
+                    style="@style/Yazi.BolumBasligi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="STAR hikâye defterim" />
+            </LinearLayout>
+
+            <!-- STAR'ın ne olduğu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_koyu_kart"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Durum · Görev · Eylem · Sonuç"
+                    android:textColor="@color/lime"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="&quot;Bana bir zamanı anlat&quot; diye başlayan sorularda hazır olman için kendi deneyimlerini buraya yaz. 3-4 iyi hikâye çoğu davranışsal soruya yeter: bir ekip anlaşmazlığı, bir hata, sıkışık bir teslim tarihi, inisiyatif aldığın bir an."
+                    android:textColor="@color/limon"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtHikayeYok"
+                style="@style/Yazi.Aciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Henüz hikâye yazmadın. Aşağıdaki düğmeyle ilkini ekle."
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/hikayeListesi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_kart"
+                android:orientation="vertical"
+                android:paddingVertical="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHikayeEkle"
+        style="@style/Dugme.Ana"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="Yeni hikâye ekle" />
+</LinearLayout>

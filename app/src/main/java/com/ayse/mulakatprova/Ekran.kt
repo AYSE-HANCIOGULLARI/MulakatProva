@@ -32,7 +32,9 @@ fun AppCompatActivity.kenarlariAyarla(kok: View, koyu: Boolean = false) {
         val bars = insets.getInsets(
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         )
-        v.setPadding(sol + bars.left, ust + bars.top, sag + bars.right, alt + bars.bottom)
+        // Klavye açıksa alt boşluk klavye kadar olur (yazı alanları klavyenin altında kalmasın)
+        val klavye = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+        v.setPadding(sol + bars.left, ust + bars.top, sag + bars.right, alt + maxOf(bars.bottom, klavye))
         WindowInsetsCompat.CONSUMED
     }
 }

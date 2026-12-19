@@ -48,7 +48,7 @@ class IlerlemeFragment : Fragment(R.layout.fragment_ilerleme) {
     // Son 7 provanın puanı çubuk grafikle; 70 ve üstü lime, altı toz mor, en yenisi erik
     private fun provalariGoster(v: View, tumProvalar: List<ProvaSonucu>) {
         val ctx = context ?: return
-        val provalar = tumProvalar.take(7).reversed() // en eski solda
+        val provalar = tumProvalar.filter { it.puan >= 0 }.take(7).reversed() // en eski solda; puansızlar hariç
         val grafik = v.findViewById<LinearLayout>(R.id.provaGrafigi)
         grafik.removeAllViews()
         v.findViewById<View>(R.id.txtProvaGrafikYok).visibility = if (provalar.isEmpty()) View.VISIBLE else View.GONE

@@ -30,34 +30,35 @@ class KartlarFragment : Fragment(R.layout.fragment_kartlar) {
         viewLifecycleOwner.lifecycleScope.launch {
             val dao = MulakatDatabase.getir(ctx).soruDao()
             val sorular = dao.alanSorulari(alan)
-            val tekrar = dao.tekrarSorulari(alan)
+            val tekrar = dao.tekrarSorulari(alan, Tercihler.bugununBaslangici())
             val favoriler = sorular.count { it.favori }
             val kategoriler = Alanlar.kategoriler(alan)
 
             v.findViewById<TextView>(R.id.txtAlt).text = "$alan · ${sorular.size} kart"
-            v.findViewById<TextView>(R.id.txtErisim).text = Erisim.durumYazisi(ctx)
+            v.findViewById<TextView>(R.id.txtErisim).apply {
+                text = Erisim.durumYazisi(ctx)
+                setOnClickListener { startActivity(android.content.Intent(ctx, UyelikActivity::class.java)) }
+            }
 
-            // Tekrar karosu: önce emin olunmayan kartlar, yoksa sıradaki yeni konu
+            // Bugünkü tekrar karosu: tekrar zamanı gelen kartlar; yoksa "Tekrarı gelen kart yok"
             val txtTekrarBaslik = v.findViewById<TextView>(R.id.txtTekrarBaslik)
             val txtTekrar = v.findViewById<TextView>(R.id.txtTekrar)
             val kutuTekrar = v.findViewById<View>(R.id.kutuTekrar)
             if (tekrar.isNotEmpty()) {
-                txtTekrarBaslik.text = "Tekrar"
-                txtTekrar.text = "${tekrar.size} kart bekliyor"
+                txtTekrarBaslik.text = "Bugünkü tekrar"
+                txtTekrar.text = "${tekrar.size} kart bugün tekrar zamanında"
                 kutuTekrar.setOnClickListener { ozelListeAc(KartActivity.MOD_TEKRAR, alan) }
             } else {
-                val tumKonular = kategoriler.flatMap { it.konular }
-                val (kayitAlani, konu) = tumKonular.firstOrNull { (a, k) ->
-                    sorular.any { it.alan == a && it.konu == k && it.durum == KartDurumu.GORULMEDI }
-                } ?: tumKonular.first()
-                txtTekrarBaslik.text = "Yeni kartlar"
-                txtTekrar.text = konu
-                kutuTekrar.setOnClickListener { konuAc(kayitAlani, konu) }
+                txtTekrarBaslik.text = "Bugünkü tekrar"
+                txtTekrar.text = "Tekrarı gelen kart yok"
+                kutuTekrar.setOnClickListener {
+                    Toast.makeText(ctx, "Bugün tekrarı gelen kart yok. Aşağıdaki konulardan yeni kartlara başlayabilirsin.", Toast.LENGTH_LONG).show()
+                }
             }
 
             // Favori sorular karosu
             v.findViewById<TextView>(R.id.txtFavori).text =
-                if (favoriler == 0) "Yıldızla, burada topla" else "$favoriler soru · tekrar incele"
+                if (favoriler == 0) "Yıldızla, burada topla" else "$favoriler soru · tekrar çöz"
             v.findViewById<View>(R.id.kutuFavori).setOnClickListener {
                 if (favoriler == 0) {
                     Toast.makeText(ctx, "Henüz favori soru yok. Bir kartın üstündeki yıldıza dokun.", Toast.LENGTH_SHORT).show()
@@ -92,15 +93,13 @@ class KartlarFragment : Fragment(R.layout.fragment_kartlar) {
 
     private fun listeDoldur(liste: LinearLayout, konular: List<Pair<String, String>>, sorular: List<Soru>, renk: Int) {
         val ctx = context ?: return
-        val kilitVar = !Erisim.denemede(ctx) && !Tercihler.tumKartlarAlindi(ctx)
         for ((kayitAlani, konu) in konular) {
             val kartlar = sorular.filter { it.alan == kayitAlani && it.konu == konu }
             val bilinen = kartlar.count { it.durum == KartDurumu.BILIYORUM }
             val satir = layoutInflater.inflate(R.layout.item_konu, liste, false)
             satir.findViewById<TextView>(R.id.txtKonuAdi).text = konu
             satir.findViewById<TextView>(R.id.txtKonuSayi).text = "$bilinen / ${kartlar.size}"
-            satir.findViewById<View>(R.id.imgKilit).visibility =
-                if (kilitVar && kartlar.size > Erisim.UCRETSIZ_KART) View.VISIBLE else View.GONE
+            satir.findViewById<View>(R.id.imgKilit).visibility = View.GONE // kartlar ücretsiz
             val oran = if (kartlar.isEmpty()) 0 else bilinen * 100 / kartlar.size
             satir.findViewById<LinearProgressIndicator>(R.id.ilerlemeKonu).apply {
                 setIndicatorColor(ContextCompat.getColor(ctx, renk))

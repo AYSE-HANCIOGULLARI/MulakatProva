@@ -67,206 +67,243 @@
         app:trackCornerRadius="4dp"
         app:trackThickness="8dp" />
 
-    <!-- Soru kartı: kategorisinin renginde; dokununca ipucu açılır -->
-    <LinearLayout
-        android:id="@+id/kart"
+    <!-- Soru kartı: kategorisinin renginde. Önce soru görünür; "Cevabı göster" ile kart döner -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="20dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_karo"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:padding="28dp">
+        android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/txtEtiket"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_secim_dolu"
-            android:backgroundTint="@color/patlican"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="4dp"
-            android:textColor="@color/lime"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/txtSoru"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textColor="@color/patlican"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <!-- İpucu kutusu: karta dokununca açılır -->
         <LinearLayout
-            android:id="@+id/ipucuKutusu"
+            android:id="@+id/kart"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/bg_kart"
+            android:background="@drawable/bg_karo"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:visibility="gone">
+            android:padding="24dp">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="İpucu"
-                    android:src="@drawable/ic_ampul"
-                    app:tint="@color/lime_koyu" />
-
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/txtEtiket"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="İpucu"
-                    android:textColor="@color/lime_koyu"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_secim_dolu"
+                    android:backgroundTint="@color/patlican"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/lime"
+                    android:textSize="13sp" />
+
+                <!-- Soruyu sesli okur -->
+                <ImageButton
+                    android:id="@+id/btnSesli"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_daire_erik"
+                    android:backgroundTint="@color/beyaz"
+                    android:contentDescription="Soruyu sesli oku"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_ses"
+                    app:tint="@color/patlican" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/txtIpucu"
+                android:id="@+id/txtSoru"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="18dp"
                 android:textColor="@color/patlican"
-                android:textSize="16sp" />
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDokun"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:text="Önce yüksek sesle cevapla, sonra cevabı aç."
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/ic_prova" />
+
+            <!-- Cevap: nasıl cevaplanır + örnek cevap (kart dönünce görünür) -->
+            <LinearLayout
+                android:id="@+id/ipucuKutusu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_kart"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Cevap planı"
+                        android:src="@drawable/ic_ampul"
+                        app:tint="@color/lime_koyu" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Cevap planı"
+                        android:textColor="@color/lime_koyu"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtIpucu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/patlican"
+                    android:textSize="16sp" />
+
+                <!-- Bu soruyla görüşmecinin neye baktığı (kategoriye göre) -->
+                <TextView
+                    android:id="@+id/txtOlcer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_yuvarlak"
+                    android:backgroundTint="@color/erik_acik"
+                    android:lineSpacingExtra="2dp"
+                    android:padding="12dp"
+                    android:textColor="@color/erik"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@color/cizgi" />
+
+                <TextView
+                    android:id="@+id/btnOrnek"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:drawablePadding="6dp"
+                    android:paddingVertical="4dp"
+                    android:text="Örnek cevabı göster"
+                    android:textColor="@color/erik"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_mesaj"
+                    app:drawableTint="@color/erik" />
+
+                <!-- Örnek cevap: adımlar, kısa örnek, kaçınılacak şey (kodda doldurulur) -->
+                <LinearLayout
+                    android:id="@+id/ornekAlani"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
 
-        <TextView
-            android:id="@+id/txtDokun"
-            style="@style/Yazi.Aciklama"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="Önce cevabını kendin söyle, sonra ipucuna bak."
-            android:textSize="14sp" />
-
-        <!-- İpucu düğmesi: herkes görsün diye açıkça yazıyor -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnIpucu"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="wrap_content"
-            android:layout_height="52dp"
-            android:layout_marginTop="10dp"
-            android:text="İpucunu göster"
-            android:textColor="@color/patlican"
-            android:textSize="15sp"
-            app:backgroundTint="@color/beyaz"
-            app:cornerRadius="26dp"
-            app:icon="@drawable/ic_ampul"
-            app:iconTint="@color/lime_koyu" />
-    </LinearLayout>
-
-    <!-- Kilitli kart (deneme bittiyse) -->
-    <LinearLayout
-        android:id="@+id/kilitKutusu"
+    <!-- Kart açılmadan: tek düğme -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCevabiGoster"
+        style="@style/Dugme.Ana"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="20dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_soru_karti"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="28dp"
-        android:visibility="gone">
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:text="Cevabı göster" />
 
-        <ImageView
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_ikon_kutu"
-            android:contentDescription="Kilitli"
-            android:padding="14dp"
-            android:src="@drawable/ic_kilit"
-            app:tint="@color/erik" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="Bu kart tam pakette"
-            android:textColor="@color/patlican"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/txtKilitAciklama"
-            style="@style/Yazi.Aciklama"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:textSize="15sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSatinAl"
-            style="@style/Dugme.Lime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" />
-
-        <TextView
-            style="@style/Yazi.Aciklama"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:text="Demo sürüm: gerçek ödeme alınmaz."
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <!-- Cevap düğmeleri -->
+    <!-- Kart açıldıktan sonra: ne kadar bildiğini işaretle -->
     <LinearLayout
         android:id="@+id/dugmeler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="12dp"
+        android:orientation="vertical"
+        android:visibility="gone">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBilmiyorum"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1"
-            android:text="Bilmiyorum"
-            android:textColor="@color/durum_bilmiyorum"
-            app:cornerRadius="30dp"
-            app:strokeColor="@color/durum_bilmiyorum" />
+        <TextView
+            style="@style/Yazi.Aciklama"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Bu soruyu ne kadar biliyorsun?"
+            android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEminDegilim"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginHorizontal="8dp"
-            android:layout_weight="1"
-            android:text="Emin değilim"
-            android:textColor="@color/erik"
-            app:cornerRadius="30dp"
-            app:strokeColor="@color/durum_emin_degil" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBiliyorum"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1"
-            android:text="Biliyorum"
-            android:textColor="@color/patlican"
-            app:backgroundTint="@color/lime"
-            app:cornerRadius="30dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBilmiyorum"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="2"
+                android:paddingHorizontal="4dp"
+                android:text="Bilmiyorum"
+                android:textColor="@color/durum_bilmiyorum"
+                app:cornerRadius="30dp"
+                app:strokeColor="@color/durum_bilmiyorum" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEminDegilim"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="2"
+                android:paddingHorizontal="4dp"
+                android:text="Emin değilim"
+                android:textColor="@color/erik"
+                app:cornerRadius="30dp"
+                app:strokeColor="@color/durum_emin_degil" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBiliyorum"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="2"
+                android:paddingHorizontal="4dp"
+                android:text="Biliyorum"
+                android:textColor="@color/patlican"
+                app:backgroundTint="@color/lime"
+                app:cornerRadius="30dp" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

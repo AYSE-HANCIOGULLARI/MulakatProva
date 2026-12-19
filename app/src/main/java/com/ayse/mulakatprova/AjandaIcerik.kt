@@ -38,4 +38,31 @@ object AjandaIcerik {
         Madde("a5", "Teknik soruda", "Bilmiyorsan dürüst ol; nasıl düşüneceğini yüksek sesle anlat."),
         Madde("a6", "Çıkarken", "Teşekkür et ve bir sonraki adımı sor.")
     )
+
+    // Mülakatın sonunda "Sizin bir sorunuz var mı?" denince sorulabilecek sorular.
+    // aciklama: bu sorunun görüşmeciye ne gösterdiği
+    val gorusmeciyeSorular = listOf(
+        Bolum("İş ve ekip", listOf(
+            Madde("s1", "Bu pozisyonda tipik bir gün nasıl geçiyor?", "İşi gerçekten anlamak istediğini gösterir"),
+            Madde("s2", "Ekip kaç kişi, kimlerle birlikte çalışacağım?", "Ekip çalışmasına önem verdiğini gösterir"),
+            Madde("s3", "İlk üç ayda benden ne bekliyorsunuz?", "Hızlı uyum sağlamaya hazır olduğunu gösterir")
+        )),
+        Bolum("Gelişim", listOf(
+            Madde("s4", "Yeni başlayanlar için eğitim ya da mentorluk var mı?", "Öğrenmeye açık olduğunu gösterir"),
+            Madde("s5", "Bu pozisyonda başarılı olan kişileri ne ayırıyor?", "Başarının ölçüsünü merak ettiğini gösterir"),
+            Madde("s6", "Ekipte kariyer ilerlemesi genelde nasıl oluyor?", "Uzun vadeli düşündüğünü gösterir")
+        )),
+        Bolum("Şirket ve süreç", listOf(
+            Madde("s7", "Ekibin şu an üzerinde çalıştığı en heyecan verici proje ne?", "Şirketle gerçekten ilgilendiğini gösterir"),
+            Madde("s8", "Ekibin önümüzdeki dönemdeki en büyük zorluğu ne?", "Sorun çözmeye istekli olduğunu gösterir"),
+            Madde("s9", "Süreçte bundan sonraki adım ne, ne zaman dönüş bekleyebilirim?", "Görüşmeyi profesyonelce kapatır")
+        ))
+    )
+
+    // İlk görüşmede sormaktan kaçınılması iyi olanlar
+    val sormaktanKacin = listOf(
+        "İnternette kolayca bulunabilecek bilgiler (şirket ne iş yapıyor gibi)",
+        "İlk görüşmede ilk soru olarak maaş ve izin günleri",
+        "\"Ne kadar sürede terfi alırım?\" gibi daha başlamadan ayrılmayı düşündüren sorular"
+    )
 }

@@ -21,6 +21,24 @@ interface ProvaDao {
     @Query("SELECT * FROM Table_ProvaSonucu WHERE id = :id")
     suspend fun prova(id: Int): ProvaSonucu?
 
+    // Verilen tarihten önceki, puanı olan son prova (karşılaştırma için)
+    @Query("SELECT * FROM Table_ProvaSonucu WHERE tarih < :tarih AND puan >= 0 ORDER BY tarih DESC LIMIT 1")
+    suspend fun oncekiProva(tarih: Long): ProvaSonucu?
+
     @Query("SELECT * FROM Table_ProvaCevap WHERE provaId = :provaId ORDER BY sira")
     suspend fun cevaplar(provaId: Int): List<ProvaCevap>
+
+    // Tek bir provayı cevaplarıyla birlikte siler
+    @Query("DELETE FROM Table_ProvaSonucu WHERE id = :id")
+    suspend fun provaSil(id: Int)
+
+    @Query("DELETE FROM Table_ProvaCevap WHERE provaId = :provaId")
+    suspend fun cevaplariSil(provaId: Int)
+
+    // Bütün provaları siler (sıfırlama)
+    @Query("DELETE FROM Table_ProvaSonucu")
+    suspend fun tumProvalariSil()
+
+    @Query("DELETE FROM Table_ProvaCevap")
+    suspend fun tumCevaplariSil()
 }

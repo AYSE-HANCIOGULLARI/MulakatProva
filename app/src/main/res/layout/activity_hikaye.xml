@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tek bir STAR hikâyesini yazma ve düzenleme ekranı -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/yaprak_zemin"
+    android:orientation="vertical"
+    tools:context=".HikayeActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnGeri"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Geri"
+                    android:src="@drawable/ic_geri"
+                    app:tint="@color/patlican" />
+
+                <TextView
+                    android:id="@+id/txtHikayeUst"
+                    style="@style/Yazi.BolumBasligi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Yeni hikâye" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHikayeSil"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sil"
+                    android:textColor="@color/durum_bilmiyorum"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:hint="Başlık"
+                app:boxStrokeColor="@color/erik"
+                app:helperText="Örneğin: Bitirme projesinde ekip anlaşmazlığı"
+                app:hintTextColor="@color/erik">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtBaslik"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Durum (Situation)"
+                app:boxStrokeColor="@color/erik"
+                app:helperText="Ne oldu? Nerede, ne zaman?"
+                app:hintTextColor="@color/erik">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtDurum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Görev (Task)"
+                app:boxStrokeColor="@color/erik"
+                app:helperText="Senin sorumluluğun neydi?"
+                app:hintTextColor="@color/erik">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtGorev"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Eylem (Action)"
+                app:boxStrokeColor="@color/erik"
+                app:helperText="Sen ne yaptın? &quot;Ben&quot; diye anlat."
+                app:hintTextColor="@color/erik">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtEylem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Sonuç (Result)"
+                app:boxStrokeColor="@color/erik"
+                app:helperText="Ne değişti, ne öğrendin? Mümkünse sayı ver."
+                app:hintTextColor="@color/erik">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtSonuc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHikayeKaydet"
+        style="@style/Dugme.Ana"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="Kaydet" />
+</LinearLayout>

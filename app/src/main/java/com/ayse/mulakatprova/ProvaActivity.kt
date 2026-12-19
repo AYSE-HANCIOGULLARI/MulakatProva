@@ -15,6 +15,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
@@ -103,6 +104,7 @@ class ProvaActivity : AppCompatActivity() {
             kamerayiBaslat()
         } else {
             txtKameraDurum.text = "Kamera izni verilmedi"
+            txtKameraDurum.visibility = View.VISIBLE
         }
         if (!sesAcik) txtNot.text = "Ses tanıma kullanılamıyor. Yine de sesli cevap ver; süren ve kamera analizin kaydedilir."
         soruyuGoster()
@@ -110,6 +112,12 @@ class ProvaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Prova Premium'a dahil; deneme ya da Premium yoksa üyelik ekranına yönlendirilir
+        if (!Erisim.premiumAcik(this)) {
+            startActivity(Intent(this, UyelikActivity::class.java))
+            finish()
+            return
+        }
         setContentView(R.layout.activity_prova)
         kenarlariAyarla(findViewById(R.id.main), koyu = true)
 
@@ -128,22 +136,70 @@ class ProvaActivity : AppCompatActivity() {
         btnCevap.isEnabled = false
         btnCevap.setOnClickListener { if (cevapVeriyor) cevabiBitir() else cevabaBasla() }
 
-        // Her kategoriden (İK, teknik, davranışsal, vaka) rastgele bir soru seçilir.
+        // 10 soru, gerçek bir mülakatın sırasıyla seçilir (provaSorulariniSec)
         alan = Tercihler.alan(this) ?: ""
         lifecycleScope.launch {
             val tum = MulakatDatabase.getir(this@ProvaActivity).soruDao().alanSorulari(alan)
-            for (k in 0..3) {
-                tum.filter { Alanlar.kategoriSirasi(alan, it) == k }.randomOrNull()?.let {
-                    sorular.add(it)
-                    kategoriler.add(k)
-                }
-            }
+            provaSorulariniSec(tum)
             if (sorular.isEmpty()) {
                 finish()
                 return@launch
             }
-            izinIste.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO))
+            izinAciklamasiGoster()
         }
+    }
+
+    // Gerçek bir görüşmenin akışı: tanışma ve motivasyonla açılır, teknik ve davranışsal sorular
+    // sırayla gelir, bir vaka çözülür, maaş ve kapanışla biter. Her konudan rastgele bir soru seçilir;
+    // teknik sorular üç farklı konudan gelir, aynı soru iki kez sorulmaz.
+    private fun provaSorulariniSec(tum: List<Soru>) {
+        fun ekle(soru: Soru?) {
+            if (soru != null && sorular.none { it.id == soru.id }) {
+                sorular.add(soru)
+                kategoriler.add(Alanlar.kategoriSirasi(alan, soru))
+            }
+        }
+        fun konudan(konu: String) = tum.filter { it.konu == konu && sorular.none { s -> s.id == it.id } }.randomOrNull()
+        fun kategoriden(k: Int, haric: Set<String> = emptySet()) =
+            tum.filter { Alanlar.kategoriSirasi(alan, it) == k && it.konu !in haric && sorular.none { s -> s.id == it.id } }
+                .randomOrNull()
+
+        // 1-2: açılış. Görüşmeler hemen hep "Kendinden bahseder misin?" ile başlar.
+        ekle(tum.firstOrNull { it.soru == "Kendinden bahseder misin?" } ?: konudan("Tanışma ve özgeçmiş"))
+        ekle(konudan("Motivasyon ve şirket uyumu"))
+        // 3-4: iki farklı teknik konu
+        val teknik1 = kategoriden(1); ekle(teknik1)
+        val teknik2 = kategoriden(1, setOfNotNull(teknik1?.konu)); ekle(teknik2)
+        // 5: geçmişten bir olay (STAR)
+        ekle(konudan("Bir zamanı anlat (STAR)"))
+        // 6: üçüncü teknik konu
+        ekle(kategoriden(1, setOfNotNull(teknik1?.konu, teknik2?.konu)))
+        // 7: vaka
+        ekle(kategoriden(3))
+        // 8: durumsal ya da zor soru
+        ekle(konudan(listOf("Durumsal sorular", "Zor sorular").random()))
+        // 9-10: maaş ve kapanış
+        ekle(konudan("Maaş ve çalışma şartları"))
+        ekle(konudan("Kapanış"))
+    }
+
+    // Her provadan önce Türkçe açıklama gösterilir. Android'in kendi izin penceresi
+    // yalnızca izin daha önce verilmediyse (ya da "Yalnızca bu sefer" seçildiyse) çıkar.
+    private fun izinAciklamasiGoster() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Kamera ve mikrofon")
+            .setMessage(
+                "Provada kameran ve mikrofonun kullanılacak.\n\n" +
+                        "Kamera: başının kameraya dönük olmasını, gülümsemeni ve baş hareketini ölçer.\n" +
+                        "Mikrofon: konuşmanı yazıya döker; hızını ve \"şey, yani\" gibi kelimeleri sayar.\n\n" +
+                        "Görüntün kaydedilmez, sadece bu cihazda analiz edilir."
+            )
+            .setCancelable(false)
+            .setPositiveButton("İzin ver ve başla") { _, _ ->
+                izinIste.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO))
+            }
+            .setNegativeButton("Vazgeç") { _, _ -> finish() }
+            .show()
     }
 
     private fun soruyuGoster() {
@@ -292,6 +348,7 @@ class ProvaActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 kameraAcik = false
                 txtKameraDurum.text = "Ön kamera açılamadı"
+                txtKameraDurum.visibility = View.VISIBLE
             }
         }, ContextCompat.getMainExecutor(this))
     }
@@ -306,6 +363,10 @@ class ProvaActivity : AppCompatActivity() {
         val girdi = InputImage.fromMediaImage(medya, kare.imageInfo.rotationDegrees)
         dedektor.process(girdi)
             .addOnSuccessListener { yuzler -> yuzleriDegerlendir(yuzler) }
+            .addOnFailureListener {
+                txtKameraDurum.text = "Yüz analizi yapılamadı"
+                txtKameraDurum.visibility = View.VISIBLE
+            }
             .addOnCompleteListener { kare.close() }
     }
 
@@ -384,7 +445,10 @@ class ProvaActivity : AppCompatActivity() {
         sayac?.cancel()
         bekletici.removeCallbacksAndMessages(null)
         tanima?.destroy()
-        dedektor.close()
-        kameraIs.shutdown()
+        // Premium yoksa ekran hiç kurulmadan kapanır; o durumda kamera nesneleri de oluşmamıştır
+        if (::kameraIs.isInitialized) {
+            dedektor.close()
+            kameraIs.shutdown()
+        }
     }
 }

@@ -178,7 +178,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="4 soru · ses ve kamera"
+                        android:text="10 soru · ses ve kamera"
                         android:textColor="@color/toz_mor"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -292,6 +292,24 @@
 
                 </LinearLayout>
             </HorizontalScrollView>
+
+            <!-- Hazırlık araçları: STAR defteri, rozetler, görüşmeciye sorular -->
+            <TextView
+                style="@style/Yazi.BolumBasligi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="22dp"
+                android:text="Hazırlık araçları" />
+
+            <LinearLayout
+                android:id="@+id/araclarListesi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_kart"
+                android:orientation="vertical"
+                android:paddingVertical="6dp" />
         </LinearLayout>
 
         <!-- CV içeriği (CV seçilince görünür) -->

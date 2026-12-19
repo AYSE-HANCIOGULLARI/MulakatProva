@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -84,7 +84,7 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
     private fun alanSecimiAc() {
         val alan = Tercihler.alan(requireContext()) ?: return
         val secenekler = Alanlar.bolumAlanlari(Alanlar.alaninBolumu(alan))
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle("Mülakat alanı")
             .setSingleChoiceItems(secenekler.toTypedArray(), secenekler.indexOf(alan)) { dialog, i ->
                 Tercihler.alanKaydet(requireContext(), secenekler[i])
@@ -111,7 +111,11 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
         secimGorunumu(R.id.secCv, cvSecili)
 
         v.findViewById<TextView>(R.id.txtAlanSecici).text = "$alan ▾"
-        v.findViewById<TextView>(R.id.txtErisim).text = Erisim.durumYazisi(ctx)
+        // Deneme / Premium hapı: dokununca üyelik ekranı açılır
+        v.findViewById<TextView>(R.id.txtErisim).apply {
+            text = Erisim.durumYazisi(ctx)
+            setOnClickListener { startActivity(Intent(ctx, UyelikActivity::class.java)) }
+        }
         v.findViewById<View>(R.id.icerikMulakat).visibility = if (cvSecili) View.GONE else View.VISIBLE
         v.findViewById<View>(R.id.icerikCv).visibility = if (cvSecili) View.VISIBLE else View.GONE
 
@@ -147,6 +151,40 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
                 if (bugun >= GUNLUK_HEDEF) "Bugünün hedefi tamam. Yarın yeni kartlarla devam."
                 else "Hedefe ${GUNLUK_HEDEF - bugun} kart kaldı. Bir karoya dokunarak başla."
             v.findViewById<TextView>(R.id.hapFavori).text = "${sorular.count { it.favori }} favori"
+
+            araclariGoster(v)
+        }
+    }
+
+    // Hazırlık araçları kartı: sayılar her açılışta veri tabanından hesaplanır
+    private suspend fun araclariGoster(v: View) {
+        val ctx = context ?: return
+        val hikaye = MulakatDatabase.getir(ctx).hikayeDao().hikayeSayisi()
+        val rozetler = Rozetler.hesapla(ctx)
+        val liste = v.findViewById<LinearLayout>(R.id.araclarListesi)
+        liste.removeAllViews()
+
+        fun satir(ikon: Int, baslik: String, alt: String, tiklaninca: () -> Unit) {
+            val s = layoutInflater.inflate(R.layout.item_bilgi, liste, false)
+            s.findViewById<ImageView>(R.id.imgBilgi).setImageResource(ikon)
+            s.findViewById<TextView>(R.id.txtBilgiBaslik).text = baslik
+            s.findViewById<TextView>(R.id.txtBilgiAlt).text = alt
+            s.setOnClickListener { tiklaninca() }
+            liste.addView(s)
+        }
+
+        satir(R.drawable.ic_mesaj, "STAR hikâye defterim",
+            if (hikaye == 0) "Davranışsal sorular için kendi hikâyelerini yaz" else "$hikaye hikâye yazdın") {
+            startActivity(Intent(ctx, HikayelerActivity::class.java))
+        }
+        satir(R.drawable.ic_yildiz, "Rozetlerim",
+            "${rozetler.size} rozetten ${rozetler.count { it.kazanildi }} tanesi kazanıldı") {
+            startActivity(Intent(ctx, RozetlerActivity::class.java))
+        }
+        satir(R.drawable.ic_arama, "Görüşmeciye sorulacak sorular",
+            "\"Sizin bir sorunuz var mı?\" kısmına hazırlık") {
+            AjandaFragment.acilacakSekme = R.id.btnSorular
+            (activity as? MainActivity)?.sekmeyeGit(R.id.menu_ajanda)
         }
     }
 

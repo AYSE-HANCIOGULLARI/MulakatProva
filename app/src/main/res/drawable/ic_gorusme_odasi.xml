@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Görüşme odası: solda erkek (kısa saç, kravat), sağda kadın (uzun saç) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="112dp"
+    android:viewportWidth="160"
+    android:viewportHeight="112">
+    <!-- Erkek: gövde, baş, saç, kravat -->
+    <path android:fillColor="@color/lime"
+        android:pathData="M16,76 C16,60 26,52 40,52 C54,52 64,60 64,76 L64,112 L16,112 Z" />
+    <path android:fillColor="@color/lime"
+        android:pathData="M40,8 A20,20 0 1,1 39.99,8 Z" />
+    <path android:fillColor="@color/lime_koyu"
+        android:pathData="M19.5,28 C19,-2 61,-2 60.5,28 C53,15 27,15 19.5,28 Z" />
+    <path android:fillColor="@color/erik"
+        android:pathData="M35,53 L45,53 L42.5,60 L46,82 L40,89 L34,82 L37.5,60 Z" />
+    <!-- Kadın: arka saç, gövde, baş, perçem -->
+    <path android:fillColor="#7A6A7D"
+        android:pathData="M98,30 C98,2 142,2 142,30 L145,66 C132,70 108,70 95,66 Z" />
+    <path android:fillColor="@color/toz_mor"
+        android:pathData="M96,78 C96,62 106,54 120,54 C134,54 144,62 144,78 L144,112 L96,112 Z" />
+    <path android:fillColor="@color/toz_mor"
+        android:pathData="M120,10 A19,19 0 1,1 119.99,10 Z" />
+    <path android:fillColor="#7A6A7D"
+        android:pathData="M100,26 C100,2 140,2 140,26 C130,15 110,15 100,26 Z" />
+    <path android:fillColor="@color/patlican"
+        android:pathData="M112,55 L128,55 L120,66 Z" />
+</vector>

@@ -16,6 +16,32 @@
         <item name="colorOnSurface">@color/patlican</item>
         <item name="colorOnSurfaceVariant">@color/gri</item>
         <item name="colorOutline">@color/cizgi</item>
+        <!-- Pencereler (onay, deneme, tur sonu): yuvarlak köşeli, temaya uygun -->
+        <item name="materialAlertDialogTheme">@style/Pencere</item>
+    </style>
+
+    <style name="Pencere" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/Pencere.Kose</item>
+        <item name="backgroundTint">@color/yaprak_zemin</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Pencere.Baslik</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Pencere.Dugme</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Pencere.Dugme</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Pencere.Dugme</item>
+    </style>
+
+    <style name="Pencere.Kose" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="Pencere.Baslik" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">@color/patlican</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Pencere.Dugme" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/erik</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Theme.MulakatProva" parent="Base.Theme.MulakatProva" />

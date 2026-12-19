@@ -36,21 +36,52 @@ object Alanlar {
     // Alana özel teknik konular
     val teknikKonular = mapOf(
         "Yazılım geliştirme" to listOf(
-            "Nesne yönelimli programlama", "Veri tabanı ve SQL", "Web ve API",
-            "Git ve yazılım süreci", "Veri yapıları ve algoritma", "Android ve Kotlin",
-            "Vaka: canlıda çıkan hata"
+            "Python temelleri",
+            "Java ve nesne yönelimli programlama",
+            "C# ve .NET temelleri",
+            "Spring Boot ve REST API",
+            "SQL ve veri tabanı",
+            "HTML, CSS ve web temelleri",
+            "Vaka: canlıda çıkan hata",
+            "Vaka: yavaş çalışan sayfa",
+            "Vaka: yeni özellik isteği",
+            "Vaka: ekipte kod karmaşası"
         ),
         "Veri analizi" to listOf(
-            "SQL sorguları", "Excel ve pivot", "İstatistik temelleri",
-            "Power BI ve görselleştirme", "Python ile veri", "Vaka: veriden karar"
+            "SQL sorguları",
+            "Python ile veri (pandas)",
+            "Excel ve pivot",
+            "İstatistik temelleri",
+            "Görselleştirme ve raporlama",
+            "Veri temizleme ve kalite",
+            "Vaka: satışlar düştü",
+            "Vaka: müşteri kaybı",
+            "Vaka: kampanya ölçümü",
+            "Vaka: tutarsız rapor"
         ),
         "İş analisti / ERP" to listOf(
-            "Gereksinim toplama", "Süreç modelleme", "ERP sistemleri",
-            "Test ve kabul", "Paydaş iletişimi", "Vaka: süreç iyileştirme"
+            "Gereksinim toplama",
+            "Süreç analizi",
+            "ERP temelleri",
+            "Veri ve SQL temelleri",
+            "Dokümantasyon ve iletişim",
+            "Test ve kullanıcı kabulü",
+            "Vaka: süreç iyileştirme",
+            "Vaka: ERP geçişi",
+            "Vaka: çelişen talepler",
+            "Vaka: kullanıcı sistemi kullanmıyor"
         ),
         "Proje yönetimi" to listOf(
-            "Agile ve Scrum", "Planlama ve takvim", "Risk yönetimi",
-            "Kapsam ve bütçe", "Ekip ve iletişim", "Vaka: geciken proje"
+            "Planlama ve takvim",
+            "Öncelik ve zaman yönetimi",
+            "Risk yönetimi",
+            "Kapsam ve bütçe",
+            "Ekip ve iletişim",
+            "Takip ve raporlama",
+            "Vaka: geciken proje",
+            "Vaka: ekipte anlaşmazlık",
+            "Vaka: kapsam büyüyor",
+            "Vaka: bütçe aşımı"
         )
     )
 

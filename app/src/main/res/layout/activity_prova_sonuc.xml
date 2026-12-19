@@ -36,10 +36,19 @@
 
                 <TextView
                     style="@style/Yazi.BolumBasligi"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
+                    android:layout_weight="1"
                     android:text="Prova sonucu" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProvaSil"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sil"
+                    android:textColor="@color/durum_bilmiyorum" />
             </LinearLayout>
 
             <!-- Puan kartı -->
@@ -83,6 +92,52 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/toz_mor"
+                    android:textSize="13sp" />
+
+                <!-- Önceki provayla karşılaştırma -->
+                <TextView
+                    android:id="@+id/txtKarsilastirma"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_hap_zemin"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp"
+                    android:textColor="@color/patlican"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Puan nasıl hesaplandı: 100'den başlar, her sorun için düşen puan -->
+            <TextView
+                style="@style/Yazi.BolumBasligi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="Puan nasıl hesaplandı" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_kart"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:id="@+id/puanDokumu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Yazi.Aciklama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Bu puan konuşma ve duruşunu ölçer: hız, dolgu kelime, cevap uzunluğu, kameraya bakış, gülümseme ve baş hareketi. Cevabının içeriğinin doğru olup olmadığını ölçmez; onun için aşağıdan yapay zekâya sor, her cevaba 10 üzerinden içerik puanı verir."
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -150,6 +205,44 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+
+            <!-- İsteğe bağlı yapay zekâ geri bildirimi (Groq, internet gerekir) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_kart"
+                android:backgroundTint="@color/lime_acik"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Yapay zekâdan ayrıntılı geri bildirim"
+                    android:textColor="@color/patlican"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtYapayZeka"
+                    style="@style/Yazi.Govde"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Cevaplarını yapay zekâya (Groq) gönderirsin; her cevaba 10 üzerinden içerik puanı, bir öneri ve örnek cevap yazar. İnternet gerekir; yukarıdaki puan internetsiz de çalışır." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnYapayZeka"
+                    style="@style/Dugme.Lime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Yapay zekâya sor"
+                    app:icon="@drawable/ic_ampul"
+                    app:iconGravity="textStart" />
             </LinearLayout>
 
             <TextView

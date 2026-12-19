@@ -41,6 +41,58 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
+        <!-- Mülakat hatırlatması -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_kart"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mülakat hatırlatması"
+                    android:textColor="@color/patlican"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/Yazi.Aciklama"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bir gün önce 20.00'de ve mülakat sabahı 08.00'de bildirim"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnBildirimDene"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:paddingVertical="4dp"
+                    android:text="Bildirimi şimdi dene"
+                    android:textColor="@color/lime_koyu"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swHatirlat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/sekmeler"
             android:layout_width="match_parent"
@@ -56,7 +108,7 @@
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_weight="1"
-                android:text="Hazırlık listesi" />
+                android:text="Hazırlık" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGun"
@@ -65,6 +117,14 @@
                 android:layout_height="52dp"
                 android:layout_weight="1"
                 android:text="Mülakat günü" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSorular"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="Sen sor" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <LinearLayout

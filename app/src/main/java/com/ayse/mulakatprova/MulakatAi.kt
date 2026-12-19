@@ -56,7 +56,13 @@ object MulakatAi {
         return yorumlar.joinToString("\n")
     }
 
-    class Degerlendirme(val puan: Int, val guclu: List<String>, val gelistir: List<String>)
+    // kesintiler: puanın neden düştüğü (açıklama, düşen puan); sonuç ekranında gösterilir
+    class Degerlendirme(
+        val puan: Int,
+        val guclu: List<String>,
+        val gelistir: List<String>,
+        val kesintiler: List<Pair<String, Int>>
+    )
 
     // Bütün provanın değerlendirmesi. Kamera ölçümü yoksa oranlar -1 gelir.
     fun degerlendir(
@@ -69,22 +75,26 @@ object MulakatAi {
         cevapKelimeleri: List<Int>
     ): Degerlendirme {
         var puan = 100
+        val kesintiler = mutableListOf<Pair<String, Int>>()
+        fun kes(miktar: Int, neden: String) {
+            puan -= miktar
+            kesintiler.add(neden to miktar)
+        }
         val guclu = mutableListOf<String>()
         val gelistir = mutableListOf<String>()
 
         // Konuşma
         if (toplamKelime == 0) {
-            puan -= 40
-            gelistir.add("Konuşman yazıya dökülemedi. Mikrofon iznini ve internet bağlantısını kontrol et.")
+            gelistir.add("Cevapların okunamadı, bu yüzden puan verilmedi. Mikrofon iznini ve internet bağlantısını kontrol et.")
         } else {
             val hiz = toplamKelime * 60 / maxOf(1, toplamSure)
             when {
                 hiz < 70 -> {
-                    puan -= 10
+                    kes(10, "Konuşma hızı yavaş")
                     gelistir.add("Konuşma hızın yavaş ($hiz kelime/dk). Cevabını önceden kafanda 2-3 maddeye ayır.")
                 }
                 hiz > 150 -> {
-                    puan -= 10
+                    kes(10, "Konuşma hızı çok hızlı")
                     gelistir.add("Çok hızlı konuştun ($hiz kelime/dk). Cümle aralarında nefes al.")
                 }
                 else -> guclu.add("Konuşma hızın dengeli ($hiz kelime/dk).")
@@ -93,11 +103,11 @@ object MulakatAi {
             val oran = dolgu * 100 / toplamKelime
             when {
                 oran >= 8 -> {
-                    puan -= 15
+                    kes(15, "Dolgu kelimeler çok sık")
                     gelistir.add("Dolgu kelimeler çok sık ($dolgu tane). \"Şey, yani\" yerine kısa bir duraklama yap.")
                 }
                 oran >= 4 -> {
-                    puan -= 7
+                    kes(7, "Dolgu kelimeler biraz fazla")
                     gelistir.add("Dolgu kelimeleri biraz azaltabilirsin ($dolgu tane).")
                 }
                 else -> guclu.add("Dolgu kelimeleri az kullandın.")
@@ -105,7 +115,7 @@ object MulakatAi {
 
             val kisa = cevapKelimeleri.count { it < 30 }
             if (kisa > 0) {
-                puan -= 8 * kisa
+                kes(8 * kisa, "$kisa cevap çok kısa (her biri -8)")
                 gelistir.add("$kisa cevabın çok kısa kaldı. Her cevaba bir örnek ekle.")
             } else {
                 guclu.add("Cevapların yeterince ayrıntılı.")
@@ -119,11 +129,11 @@ object MulakatAi {
             when {
                 kamera >= 70 -> guclu.add("Çoğunlukla kameraya baktın (yüzde $kamera).")
                 kamera >= 40 -> {
-                    puan -= 5
+                    kes(5, "Kameraya bakış orta")
                     gelistir.add("Kameraya daha çok bak (yüzde $kamera). Görüşmecinin gözüne bakıyor gibi düşün.")
                 }
                 else -> {
-                    puan -= 12
+                    kes(12, "Kameraya bakış az")
                     gelistir.add("Kameraya az baktın (yüzde $kamera). Ekrana değil kameraya bakmayı dene.")
                 }
             }
@@ -131,23 +141,25 @@ object MulakatAi {
         if (gulumseme >= 0) {
             if (gulumseme >= 15) guclu.add("Güler yüzlüydün.")
             else if (gulumseme < 5) {
-                puan -= 5
+                kes(5, "Az gülümseme")
                 gelistir.add("Biraz daha gülümse; özellikle tanışma ve kapanış sorularında.")
             }
         }
         if (hareket >= 0) {
             if (hareket > 35) {
-                puan -= 6
+                kes(6, "Baş hareketi fazla")
                 gelistir.add("Başını sık hareket ettirdin. Sakin bir duruş daha güven verir.")
             } else {
                 guclu.add("Duruşun sakindi.")
             }
         }
 
-        return Degerlendirme(puan.coerceIn(0, 100), guclu, gelistir)
+        // Hiç cevap okunamadıysa puan verilmez (-1)
+        return Degerlendirme(if (toplamKelime == 0) -1 else puan.coerceIn(0, 100), guclu, gelistir, kesintiler)
     }
 
     fun puanYorumu(puan: Int): String = when {
+        puan < 0 -> "Cevapların okunamadı, puan verilmedi."
         puan >= 85 -> "Harika! Mülakata hazırsın."
         puan >= 70 -> "İyi gidiyorsun, birkaç noktayı geliştir."
         puan >= 50 -> "Fena değil; önerileri uygulayıp tekrar dene."

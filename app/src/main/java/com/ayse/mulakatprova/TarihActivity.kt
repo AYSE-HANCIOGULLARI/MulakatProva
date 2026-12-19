@@ -1,10 +1,12 @@
 package com.ayse.mulakatprova
 
+import android.Manifest
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
@@ -80,13 +82,27 @@ class TarihActivity : AppCompatActivity() {
 
         btnBasla.setOnClickListener {
             Tercihler.mulakatTarihiKaydet(this, secilenTarih ?: Tercihler.TARIH_YOK)
-            if (ilkKurulum) {
-                val ana = Intent(this, MainActivity::class.java)
-                ana.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(ana)
+            // Tarih seçildiyse ve bildirim izni yoksa önce izin istenir, sonra ekran kapanır
+            if (secilenTarih != null && Tercihler.hatirlatmaAcik(this) && Hatirlatici.izinGerekli(this)) {
+                bildirimIzni.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                bitir()
             }
-            finish()
         }
+    }
+
+    private val bildirimIzni = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { bitir() }
+
+    private fun bitir() {
+        Hatirlatici.kur(this)
+        if (intent.getBooleanExtra(ILK_KURULUM, false)) {
+            val ana = Intent(this, MainActivity::class.java)
+            ana.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(ana)
+        }
+        finish()
     }
 
     // Kaydedilen yerel günü, tarih seçicinin beklediği UTC gece yarısına çevirir.

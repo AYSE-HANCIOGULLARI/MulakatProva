@@ -31,24 +31,66 @@ object Tercihler {
         tercih(context).edit().putLong("mulakat_tarihi", tarih).putBoolean("tarih_soruldu", true).apply()
     }
 
+    // Mülakat hatırlatması açık mı (varsayılan: açık)
+    fun hatirlatmaAcik(context: Context): Boolean =
+        tercih(context).getBoolean("hatirlatma", true)
+
+    fun hatirlatmaKaydet(context: Context, acik: Boolean) {
+        tercih(context).edit().putBoolean("hatirlatma", acik).apply()
+    }
+
+    // Veri tabanındaki soru bankasının sürümü
+    fun bankaSurumu(context: Context): Int = tercih(context).getInt("banka_surumu", 0)
+
+    fun bankaSurumuKaydet(context: Context, surum: Int) {
+        tercih(context).edit().putInt("banka_surumu", surum).apply()
+    }
+
+    // Kartlardaki örnek cevaplar: yapay zekâ bir kez yazar, burada saklanır
+    fun ornekCevap(context: Context, soru: String): String? =
+        tercih(context).getString("ornek2_${soru.hashCode()}", null)
+
+    fun ornekCevapKaydet(context: Context, soru: String, cevap: String) {
+        tercih(context).edit().putString("ornek2_${soru.hashCode()}", cevap).apply()
+    }
+
+    // Yapay zekâya veri gönderme onayı
+    fun yapayZekaOnayli(context: Context): Boolean =
+        tercih(context).getBoolean("yapay_zeka_onay", false)
+
+    fun yapayZekaOnayKaydet(context: Context, onay: Boolean) {
+        tercih(context).edit().putBoolean("yapay_zeka_onay", onay).apply()
+    }
+
     fun tarihSoruldu(context: Context): Boolean =
         tercih(context).getBoolean("tarih_soruldu", false)
 
-    // Deneme süresi bu andan itibaren sayılır (ilk açılışta bir kez kaydedilir)
-    fun ilkAcilis(context: Context): Long {
-        val t = tercih(context)
-        if (!t.contains("ilk_acilis")) {
-            t.edit().putLong("ilk_acilis", System.currentTimeMillis()).apply()
-        }
-        return t.getLong("ilk_acilis", System.currentTimeMillis())
+    // Üyelik (DEMO). Kart bilgisi hiçbir yerde saklanmaz; sadece durum tutulur.
+    fun denemeBaslangici(context: Context): Long = tercih(context).getLong("deneme_baslangic", 0L)
+    fun denemeIptal(context: Context): Boolean = tercih(context).getBoolean("deneme_iptal", false)
+    fun premiumAlindi(context: Context): Boolean = tercih(context).getBoolean("premium", false)
+    fun cvAlindi(context: Context): Boolean = tercih(context).getBoolean("cv_alindi", false)
+
+    fun denemeyiBaslat(context: Context, baslangic: Long = System.currentTimeMillis()) {
+        tercih(context).edit().putLong("deneme_baslangic", baslangic).putBoolean("deneme_iptal", false).apply()
     }
 
-    // Demo satın alma: tüm kartlar açıldı mı
-    fun tumKartlarAlindi(context: Context): Boolean =
-        tercih(context).getBoolean("tum_kartlar", false)
+    fun denemeyiIptalEt(context: Context) {
+        tercih(context).edit().putBoolean("deneme_iptal", true).apply()
+    }
 
-    fun tumKartlarKaydet(context: Context) {
-        tercih(context).edit().putBoolean("tum_kartlar", true).apply()
+    fun premiumKaydet(context: Context) {
+        tercih(context).edit().putBoolean("premium", true).apply()
+    }
+
+    fun cvKaydet(context: Context) {
+        tercih(context).edit().putBoolean("cv_alindi", true).apply()
+    }
+
+    // Sunum için: üyelik bilgilerini sıfırlar
+    fun uyeligiSifirla(context: Context) {
+        tercih(context).edit().remove("deneme_baslangic").remove("deneme_iptal")
+            .remove("premium").remove("cv_alindi").apply()
     }
 
     // Seri: kart çalışılan günler "2026-12-17" biçiminde tutulur
@@ -58,6 +100,14 @@ object Tercihler {
 
     fun calisilanGunler(context: Context): Set<String> =
         tercih(context).getStringSet("calisilan_gunler", emptySet()) ?: emptySet()
+
+    // Sunum öncesi: çalışılan günleri ve günlük kart sayılarını siler (seri ve bugünkü hedef 0 olur)
+    fun calismaGecmisiniSil(context: Context) {
+        val t = tercih(context)
+        val duzenle = t.edit().remove("calisilan_gunler")
+        t.all.keys.filter { it.startsWith("gun_") }.forEach { duzenle.remove(it) }
+        duzenle.apply()
+    }
 
     // Kart işaretlenince çağrılır: bugünü seriye ekler ve bugünkü kart sayısını bir artırır
     fun bugunuCalisildiYap(context: Context) {

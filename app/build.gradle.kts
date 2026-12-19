@@ -1,6 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
+}
+
+// Groq API anahtarı local.properties dosyasından okunur (bu dosya GitHub'a gönderilmez).
+// Anahtar yoksa uygulama yine derlenir; sadece yapay zekâ geri bildirimi kapalı olur.
+val yerelAyarlar = Properties().apply {
+    val dosya = rootProject.file("local.properties")
+    if (dosya.exists()) dosya.inputStream().use { load(it) }
 }
 
 android {
@@ -17,6 +26,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Koddan BuildConfig.GROQ_API_KEY olarak okunur
+        buildConfigField("String", "GROQ_API_KEY", "\"${yerelAyarlar.getProperty("GROQ_API_KEY", "")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -61,4 +77,5 @@ dependencies {
 
     // ML Kit yüz algılama: model uygulamanın içindedir, internet gerekmez
     implementation("com.google.mlkit:face-detection:16.1.7")
+
 }
