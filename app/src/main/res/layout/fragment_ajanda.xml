@@ -108,6 +108,8 @@
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_weight="1"
+                android:paddingHorizontal="2dp"
+                android:textSize="13sp"
                 android:text="Hazırlık" />
 
             <com.google.android.material.button.MaterialButton
@@ -116,7 +118,9 @@
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_weight="1"
-                android:text="Mülakat günü" />
+                android:paddingHorizontal="2dp"
+                android:textSize="13sp"
+                android:text="O gün" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSorular"
@@ -124,7 +128,19 @@
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_weight="1"
+                android:paddingHorizontal="2dp"
+                android:textSize="13sp"
                 android:text="Sen sor" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSonrasi"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:paddingHorizontal="2dp"
+                android:textSize="13sp"
+                android:text="Sonrası" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <LinearLayout

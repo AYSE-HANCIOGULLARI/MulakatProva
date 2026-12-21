@@ -156,7 +156,8 @@ class CvKontrolActivity : AppCompatActivity() {
         CvArayuz.serit(this, icerik, "$tamam / ${s.kontroller.size} kontrol tamam · ${s.kelimeSayisi} kelime okundu")
         val kart = CvArayuz.kart(this, icerik, 12)
         s.kontroller.forEach { k ->
-            CvArayuz.satir(this, kart, if (k.tamam) R.drawable.ic_tik else R.drawable.ic_uyari, k.baslik, k.aciklama, null, tikla = null)
+            CvArayuz.satir(this, kart, if (k.tamam) R.drawable.ic_tik else R.drawable.ic_uyari, k.baslik, k.aciklama, null,
+                ikonRenk = if (k.tamam) R.color.durum_biliyorum else R.color.durum_bilmiyorum, tikla = null)
         }
         CvArayuz.altBaslik(this, icerik, "Anahtar kelimeler (alanına göre)")
         if (s.bulunanKelimeler.isNotEmpty()) CvArayuz.not(this, icerik, "Var: " + s.bulunanKelimeler.joinToString(", "))

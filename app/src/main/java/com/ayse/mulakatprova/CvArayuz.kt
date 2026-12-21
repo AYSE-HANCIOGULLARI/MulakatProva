@@ -125,7 +125,7 @@ object CvArayuz {
     }
 
     fun satir(a: Activity, kart: LinearLayout, ikon: Int, baslik: String, alt: String?, sagIkon: Int? = R.drawable.ic_ileri,
-              sagRenk: Int = R.color.gri, tikla: (() -> Unit)?) {
+              sagRenk: Int = R.color.gri, ikonRenk: Int = R.color.erik, tikla: (() -> Unit)?) {
         if (kart.childCount > 0) kart.addView(View(a).apply { setBackgroundColor(a.renk(R.color.cizgi)) },
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(1)).apply { marginStart = a.dp(58) })
         val s = LinearLayout(a).apply {
@@ -138,7 +138,7 @@ object CvArayuz {
         s.addView(ImageView(a).apply {
             setImageResource(ikon); setBackgroundResource(R.drawable.bg_ikon_kare)
             setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10))
-            imageTintList = ColorStateList.valueOf(a.renk(R.color.erik))
+            imageTintList = ColorStateList.valueOf(a.renk(ikonRenk))
         }, LinearLayout.LayoutParams(a.dp(44), a.dp(44)))
         val metin = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(a.dp(14), 0, a.dp(8), 0) }
         metin.addView(TextView(a).apply {
