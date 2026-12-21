@@ -42,6 +42,14 @@
 
         <!-- Açılış ekranı: "Mülakat Prova" yazısı, sonra ana ekran -->
         <activity
+            android:name=".CvOlusturActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CvKontrolActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".GirisActivity"
             android:exported="true">
             <intent-filter>

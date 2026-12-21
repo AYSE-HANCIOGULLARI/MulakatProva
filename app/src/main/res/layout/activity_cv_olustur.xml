@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CV sihirbazı: 6 adım + son kontrol + önizleme. Adımların içeriği CvOlusturActivity'de kodla kurulur. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/yaprak_zemin"
+    tools:context=".CvOlusturActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Üst: geri ve "Adım 2 / 6" -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="12dp">
+
+            <ImageButton
+                android:id="@+id/btnGeri"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_kart"
+                android:contentDescription="Kapat"
+                android:src="@drawable/ic_geri"
+                app:tint="@color/patlican" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/txtAdim"
+                style="@style/Yazi.Aciklama"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- 6 parçalı adım çubuğu (kodda doldurulur) -->
+        <LinearLayout
+            android:id="@+id/adimCubugu"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/kaydirma"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/adimIcerik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp" />
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Alt: Geri / Devam -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/yaprak_zemin"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAdimGeri"
+                    style="@style/Dugme.Lime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/lime_acik"
+                    android:text="Geri" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAdimIleri"
+                    style="@style/Dugme.Ana"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.6"
+                    android:text="Devam" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtAltNot"
+                style="@style/Yazi.Aciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Telefonuna kaydediliyor; yarıda bırakabilirsin."
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Yapay zekâ yazarken gösterilen katman -->
+    <LinearLayout
+        android:id="@+id/yaziliyorKatmani"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/yaprak_zemin"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:indeterminateTint="@color/erik" />
+
+        <TextView
+            style="@style/Yazi.BolumBasligi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="CV'n yazılıyor" />
+
+        <TextView
+            style="@style/Yazi.Aciklama"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Yaptıklarını maddelere çeviriyor, özetini hedefine göre yazıyoruz. 10-30 saniye sürebilir." />
+    </LinearLayout>
+</FrameLayout>

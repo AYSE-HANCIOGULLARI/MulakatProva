@@ -45,6 +45,25 @@ object YapayZekaAsistan {
         )
     )
 
+    // CV yazımı: sadece kişisel olmayan bilgiler gönderilir (CvVerisi.yapayZekaMetni).
+    // Cevap "OZET:", "DENEYIM 1:", "PROJE 1:" başlıklı düz metin olarak istenir ve CvOlusturActivity'de ayrıştırılır.
+    suspend fun cvYaz(bilgiler: String, deneyimSayisi: Int, projeSayisi: Int, sayfa: Int): String? = sohbet(
+        listOf(
+            Mesaj(
+                "system",
+                "Türkiye'de iş arayan bir aday için ATS'e uygun CV metni yazıyorsun. Türkçe yaz, markdown kullanma, " +
+                        "bilgi uydurma: yalnızca verilen bilgileri daha iyi ifade et. TAM OLARAK şu biçimi kullan:\n" +
+                        "OZET: (hedef pozisyona göre 2-3 cümle, birinci tekil şahıs, \"ben\" demeden)\n" +
+                        (1..deneyimSayisi).joinToString("") { "DENEYIM $it:\n- madde\n- madde\n" } +
+                        (1..projeSayisi).joinToString("") { "PROJE $it:\n- madde\n- madde\n" } +
+                        "Kurallar: Her madde \"geliştirdim, hazırladım, yönettim\" gibi geçmiş zaman eylem fiiliyle başlasın; " +
+                        "verilen sayıları koru, yeni sayı uydurma. Her kayıt için en fazla ${if (sayfa == 1) 3 else 4} madde, " +
+                        "her madde en fazla 18 kelime. Başka hiçbir şey yazma."
+            ),
+            Mesaj("user", bilgiler)
+        )
+    )
+
     // Mesaj geçmişini gönderir, modelin cevabını döndürür. Sesli mülakatta da kullanılır.
     suspend fun sohbet(mesajlar: List<Mesaj>): String? {
         if (!hazir()) return null

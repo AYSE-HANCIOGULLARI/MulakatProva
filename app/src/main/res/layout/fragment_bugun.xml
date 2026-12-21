@@ -403,7 +403,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Önizleme ücretsiz · PDF 100 TL"
+                        android:text="Önizleme ücretsiz · PDF 60 TL"
                         android:textSize="14sp" />
                 </LinearLayout>
 

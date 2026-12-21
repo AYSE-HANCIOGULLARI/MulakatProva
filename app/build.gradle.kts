@@ -77,5 +77,7 @@ dependencies {
 
     // ML Kit yüz algılama: model uygulamanın içindedir, internet gerekmez
     implementation("com.google.mlkit:face-detection:16.1.7")
+    // CV kontrolünde PDF sayfasındaki yazıyı okumak için (cihaz üstünde çalışır, internet gerekmez)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 
 }

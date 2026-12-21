@@ -46,15 +46,19 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
         view.findViewById<View>(R.id.hapTarih).setOnClickListener {
             startActivity(Intent(requireContext(), TarihActivity::class.java))
         }
-        view.findViewById<View>(R.id.btnCvKontrol).setOnClickListener { cvYakinda() }
-        view.findViewById<View>(R.id.satirYeniCv).setOnClickListener { cvYakinda() }
+        view.findViewById<View>(R.id.btnCvKontrol).setOnClickListener {
+            startActivity(Intent(requireContext(), CvKontrolActivity::class.java))
+        }
+        view.findViewById<View>(R.id.satirYeniCv).setOnClickListener {
+            startActivity(Intent(requireContext(), CvOlusturActivity::class.java))
+        }
 
         // CV özellik listesi
         val ozellikler = view.findViewById<LinearLayout>(R.id.cvOzellikler)
         listOf(
             "Tek sütun, ATS sistemlerinin okuyabildiği düzen",
             "İş ilanına göre eksik anahtar kelimeleri bulma",
-            "CV'ndeki projelerle sesli prova"
+            "PDF'teki yazıyı okuyup puan veren kontrol"
         ).forEach { metin ->
             val satir = TextView(requireContext())
             satir.text = "✓  $metin"
@@ -237,10 +241,6 @@ class BugunFragment : Fragment(R.layout.fragment_bugun) {
             }
             izgara.addView(karo)
         }
-    }
-
-    private fun cvYakinda() {
-        Toast.makeText(requireContext(), "CV oluşturma ve kontrol bir sonraki sürümde açılacak.", Toast.LENGTH_SHORT).show()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

@@ -3,6 +3,8 @@ package com.ayse.mulakatprova
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -14,6 +16,26 @@ import java.util.Calendar
 // DEMO ödeme ekranı. Gerçek ödeme alınmaz; kart bilgisi hiçbir yere gönderilmez ve kaydedilmez.
 // Sadece biçim kontrolü yapılır, sonra üyelik durumu güncellenir.
 class OdemeActivity : AppCompatActivity() {
+
+    // Son kullanma tarihi yazılırken "/" kendiliğinden eklenir: 1230 yazılınca 12/30 olur
+    private fun sktBicimle() {
+        edtSkt.addTextChangedListener(object : TextWatcher {
+            private var duzenleniyor = false
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                if (duzenleniyor || s == null) return
+                val rakamlar = s.filter { it.isDigit() }.take(4).toString()
+                val yeni = if (rakamlar.length > 2) rakamlar.substring(0, 2) + "/" + rakamlar.substring(2) else rakamlar
+                if (yeni != s.toString()) {
+                    duzenleniyor = true
+                    edtSkt.setText(yeni)
+                    edtSkt.setSelection(yeni.length)
+                    duzenleniyor = false
+                }
+            }
+        })
+    }
 
     companion object {
         const val MOD = "mod"
@@ -37,6 +59,7 @@ class OdemeActivity : AppCompatActivity() {
         edtNo = findViewById(R.id.edtKartNo)
         edtSkt = findViewById(R.id.edtSkt)
         edtCvv = findViewById(R.id.edtCvv)
+        sktBicimle()
         val btnOde = findViewById<Button>(R.id.btnOde)
 
         val mod = intent.getStringExtra(MOD) ?: MOD_PREMIUM

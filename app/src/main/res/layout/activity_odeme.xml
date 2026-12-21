@@ -153,7 +153,8 @@
                     android:id="@+id/edtSkt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="date"
+                    android:digits="0123456789/"
+                    android:inputType="number"
                     android:maxLines="1"
                     android:maxLength="5" />
                 </com.google.android.material.textfield.TextInputLayout>

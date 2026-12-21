@@ -77,6 +77,33 @@ Prova sekmesinden açılan ayrı bir mod. Görüşmeci rolündeki yapay zekâ (G
 
 Görüşmeci her seferinde önceki bütün konuşmayı görüyor, böylece cevaplara göre devam edebiliyor. Yapay zekâ yanıt vermezse görüşme yarıda kalmıyor; sorular soru bankasından gelmeye devam ediyor.
 
+## CV hazırlama ve kontrol
+
+Bugün ekranında "CV" seçilince iki araç çıkıyor.
+
+**CV hazırla** altı adımlı bir sihirbaz: kişisel bilgiler, hedef, deneyim ve projeler, eğitim, beceriler ve diller, ek bilgiler. Üstteki çubuk hangi adımda olunduğunu gösteriyor. Hedef pozisyon ve mesleki beceriler seçilen alana göre hap düğmeler olarak öneriliyor; deneyim, okul, program, dil ve belgeler kart olarak listeleniyor ve küçük bir pencereden ekleniyor. Her şey telefonda JSON olarak saklandığı için yarıda bırakılıp sonra devam edilebiliyor. Adımlar tek bir ekranda, `CvArayuz` nesnesindeki ortak parçalarla kodda kuruluyor; altı adım için altı ayrı uzun XML yazmak yerine bu yolu seçtim.
+
+Son kontrolde bütün bilgiler özetleniyor; eksik olan satırda uyarı işareti çıkıyor ve satıra dokununca o adıma dönülüyor. Buradan iki yol var:
+
+- **Yapay zekâ ile yaz:** Önce bir izin penceresi açılıyor ve neyin gönderilip neyin gönderilmediği yazıyor. Ad, telefon, e-posta, şehir ve bağlantılar gönderilmiyor; bunlar CV'ye telefonda ekleniyor. Kabul edilirse hedef, deneyimler, projeler, eğitim ve beceriler Groq'a gönderiliyor; yapay zekâ özeti yazıyor ve yazılan kısa notları eylem fiiliyle başlayan maddelere çeviriyor. Bilgi uydurmaması ve verilen sayıları koruması isteniyor. Cevap "OZET:", "DENEYIM 1:" gibi başlıklarla geliyor ve ilgili kayıtlara yerleştiriliyor.
+- **Yapay zekâsız önizle:** Yazılanlar olduğu gibi kullanılıyor.
+
+Yapay zekâya ulaşılamazsa (internet yok, anahtar yok ya da servis 25 saniyede cevap vermedi) CV yine düzenleniyor: `CvYazici` nesnesi, `MulakatAi` gibi kurallarla özeti bölüm, beceriler, deneyim ve hedeften üç cümle olarak kuruyor; notları ilk harfi büyük, noktalı ve en fazla 18 kelimelik maddelere çeviriyor. Sunumda bağlantı olmasa da akış kesilmiyor.
+
+Önizlemede CV `Canvas` üzerine A4 boyutunda çiziliyor. Önizleme ücretsiz; kaydetmek için Premium ya da tek seferlik 60 TL'lik CV hakkı gerekiyor (demo ödeme). Kaydetme, derste QR kod uygulamasında gördüğümüz yöntemle yapılıyor: `CreateDocument` ile dosyanın yeri isteniyor, dönen `uri`'ye `openOutputStream` ile yazılıyor. PNG için önizleme bitmap'i `compress` ile kaydediliyor; PDF için aynı çizim `PdfDocument` sayfasına yapılıyor. PDF'teki yazılar resim değil gerçek metin, tasarım tek sütunlu ve resimsiz; şirketlerin CV tarayan programları (ATS) bu şekilde okuyabiliyor. Fotoğraf, doğum tarihi ve TC kimlik numarası bilerek eklenmiyor.
+
+**ATS kontrolü** ekranında bir PDF seçiliyor ya da CV metni yapıştırılıyor. PDF'in ilk üç sayfası `PdfRenderer` ile resme çevriliyor ve resimdeki yazı ML Kit'in metin tanıma modeliyle okunuyor. ML Kit her yazı bloğunun sayfadaki yerini de verdiği için sayfanın tek mi iki sütunlu mu olduğu bulunuyor: en az üç kelimelik bloklardan üçü sol yarıda, üçü sağ yarıda duruyorsa sayfa iki sütunlu sayılıyor. Sonra `CvAnalizi` kurallarla şunlara bakıyor:
+
+- Metin okunabiliyor mu (80 kelimeden az okunduysa CV büyük ihtimalle resim olarak kaydedilmiş)
+- Tek sütunlu mu
+- E-posta, telefon ve LinkedIn ya da GitHub var mı
+- Eğitim, deneyim veya staj, projeler ve beceriler başlıkları var mı
+- Uzunluk uygun mu, sonuçlar sayıyla anlatılmış mı, eylem fiilleri kullanılmış mı
+- Tarihler tek biçimde mi yazılmış
+- Anahtar kelimeler: seçilen alanın temel kelimeleri (yazılımda Python, Java, SQL, Git gibi)
+
+Sonuç "geçer" ya da puan olarak değil, tamamlanan ve uyarı verilen maddeler olarak gösteriliyor, çünkü şirketlerin ATS programları farklı. "Alanlara yerleştir" düğmesi okunan metindeki ad, e-posta, telefon, bağlantılar, okul ve becerileri CV sihirbazına aktarıyor; böylece eski CV'den yeni CV'ye geçiş kolaylaşıyor. Kontrol yapay zekâ kullanmıyor ve CV telefondan çıkmıyor.
+
 ## Kullandığım teknolojiler
 
 | Ne | Neden |
@@ -89,6 +116,8 @@ Görüşmeci her seferinde önceki bütün konuşmayı görüyor, böylece cevap
 | SpeechRecognizer | Konuşmayı yazıya dökmek için |
 | CameraX | Ön kamera görüntüsünü almak ve her kareyi analize göndermek için |
 | ML Kit Face Detection | Yüz, baş açısı ve gülümseme tespiti; model uygulamanın içinde, internet gerekmiyor |
+| ML Kit Text Recognition | CV kontrolünde PDF sayfasındaki yazıyı okuma; cihaz üstünde çalışıyor |
+| PdfDocument, PdfRenderer | CV'yi PDF olarak yazma ve seçilen PDF'i sayfa sayfa resme çevirme |
 | TextToSpeech | Sesli mülakatta görüşmecinin sorularını okumak için |
 | AlarmManager, BroadcastReceiver, bildirimler | Mülakat hatırlatması için |
 | Groq API (HttpURLConnection, org.json) | İsteğe bağlı yapay zekâ geri bildirimi |
@@ -124,6 +153,9 @@ Kotlin dosyaları `app/src/main/java/com/ayse/mulakatprova` klasöründe.
 | `Erisim` | Deneme ve Premium kuralları (hangi özellik açık) |
 | `UyelikActivity`, `OdemeActivity` | Üyelik ekranı ve demo ödeme ekranı |
 | `AjandaIcerik` | Hazırlık listesi, mülakat günü planı ve görüşmeciye sorulacak sorular |
+| `CvOlusturActivity`, `CvCizici` | CV sihirbazı, A4 çizimi, önizleme ve PDF/PNG kaydetme |
+| `CvVerisi`, `CvArayuz`, `CvGizlilik`, `CvYazici` | CV bilgilerinin saklanması, sihirbazın ortak görünüm parçaları, yapay zekâ izin penceresi, internetsiz CV düzenleme kuralları |
+| `CvKontrolActivity`, `CvAnalizi` | PDF'ten metin okuma ve sütun tespiti (PdfRenderer + ML Kit), kurallarla ATS kontrolü |
 | `Ekran` | Birden fazla ekranda kullanılan küçük yardımcı fonksiyonlar (kenar boşlukları, tarih yazımı, kategori renkleri) |
 
 ## Deneme süresi ve ödeme
@@ -145,11 +177,6 @@ Kartlar, prova sonuçları ve ayarlar sadece telefondaki veri tabanında duruyor
 3. Provayı denemek için gerçek bir cihaz daha iyi; emülatörde kamera ve mikrofon her zaman düzgün çalışmıyor.
 
 En düşük Android sürümü 7.0 (API 24). Telefon ve tablette çalışıyor; tablette ana ekrandaki karolar dört sütun oluyor ve menü yana geçiyor.
-
-## Bundan sonra eklenecekler
-
-- CV oluşturma: form doldurulup ATS'ye uygun tek sayfalık bir CV önizlenecek ve PDF olarak kaydedilecek.
-- CV kontrolü: yüklenen CV'nin metni okunup eksik bölümler ve iş ilanındaki anahtar kelimelerle uyumu kontrol edilecek.
 
 ## Tasarım
 
