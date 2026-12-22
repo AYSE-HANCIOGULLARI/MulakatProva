@@ -5,7 +5,7 @@ package com.ayse.mulakatprova
 object SoruBankasi {
 
     // Sorular değişince artırılır; uygulama açılınca kartlar yeni sorularla yeniden yüklenir
-    const val SURUM = 3
+    const val SURUM = 4
 
     private fun s(soru: String, ipucu: String) = soru to ipucu
 
@@ -36,8 +36,8 @@ object SoruBankasi {
                 "Olumlu iki özelliği bir örnekle anlat; abartmadan, samimi ol."),
             s("Boş zamanlarında neler yaparsın?",
                 "Kısa ve samimi cevap ver; mümkünse işle ilgili bir beceriye bağla (takım sporu, okuma gibi)."),
-            s("Not ortalaman hakkında ne söylemek istersin?",
-                "Ortalamanı dürüstçe söyle; düşükse projeler ve staj gibi seni öne çıkaran şeylerle dengele.")
+            s("Üniversitede seni en çok zorlayan şey neydi, nasıl aştın?",
+                "Gerçek bir zorluk seç (bir ders, bir proje, zaman yönetimi); ne yaptığını ve sonucu kısaca anlat.")
         ),
         "Motivasyon ve şirket uyumu" to listOf(
             s("Neden bu şirkette çalışmak istiyorsun?",
@@ -126,8 +126,8 @@ object SoruBankasi {
                 "Kısa ve makul bir süre iste, örneğin birkaç gün; teşekkür etmeyi unutma.")
         ),
         "Zor sorular" to listOf(
-            s("Neden seni işe alalım?",
-                "İlanın üç beklentisine karşı üç kanıt sırala ve bir cümleyle bitir."),
+            s("Eleştirildiğinde nasıl tepki verirsin?",
+                "Savunmaya geçmeden dinlediğini, sorup netleştirdiğini ve düzelttiğini gerçek bir örnekle anlat."),
             s("Not ortalaman neden daha yüksek değil?",
                 "Bahane üretme; o dönemde neye odaklandığını (proje, iş, staj) ve şu anki öğrenme hızını göster."),
             s("Deneyimin az; bunu nasıl telafi edeceksin?",
@@ -136,7 +136,7 @@ object SoruBankasi {
                 "Olumsuz konuşma; dönemin bittiğini veya yeni bir şey öğrenmek istediğini anlat."),
             s("Bu işi yaparken en çok neyi zor bulacağını düşünüyorsun?",
                 "Gerçekçi bir zorluk seç ve ona nasıl hazırlandığını söyle."),
-            s("Kendini 1'den 10'a kadar puanlasan SQL bilgine kaç verirsin?",
+            s("Kendini 1'den 10'a kadar puanlasan bu alandaki teknik bilgine kaç verirsin?",
                 "Abartma; puanı neyi bildiğin ve neyi öğrenmekte olduğunla gerekçelendir.")
         ),
         "Kapanış" to listOf(
@@ -144,26 +144,26 @@ object SoruBankasi {
                 "Mutlaka 1-2 soru sor: ekibin bir günü nasıl geçiyor, ilk üç ayda benden ne beklenir gibi."),
             s("Son olarak eklemek istediğin bir şey var mı?",
                 "Pozisyona uygunluğunu tek cümleyle özetle ve teşekkür et."),
-            s("Süreç hakkında ne bilmek istersin?",
-                "Bir sonraki adımı ve ne zaman dönüş yapılacağını sor."),
-            s("Ekipte kimlerle çalışacağımı sorabilir miyim?",
-                "Bu soruyu sormak ilgini gösterir; ekip yapısını ve kime bağlı çalışacağını öğren."),
-            s("Bu pozisyonda başarıyı nasıl ölçüyorsunuz?",
-                "Görüşmeciye sorulacak iyi bir soru; cevabı not al ve kendi güçlü yönünle bağla."),
-            s("Görüşmeden sonra teşekkür e-postası göndermeli miyim?",
-                "Evet; aynı gün kısa bir teşekkür ve görüşmede konuşulan bir noktaya değinen bir cümle yeterli."),
-            s("Ekibin bir gününü anlatır mısınız?",
-                "Görüşmeciye sorabileceğin iyi bir soru; işi gerçekten merak ettiğini gösterir."),
-            s("Bu pozisyonda ilk aylarda benden ne bekleniyor?",
-                "Sorabileceğin iyi bir soru; hızlı uyum sağlamak istediğini gösterir."),
-            s("Şirkette eğitim ve gelişim imkânları var mı?",
-                "Öğrenmeye önem verdiğini gösteren bir soru."),
-            s("Görüşme sonunda nasıl bir kapanış cümlesi kurarsın?",
-                "Teşekkür et, pozisyona olan ilgini bir cümleyle tekrar et."),
-            s("Görüşme kötü geçti hissine kapılırsan ne yaparsın?",
-                "Sakin kal, son sorularda toparlanmaya çalış; sonrasında ne öğrendiğini not et."),
-            s("Olumsuz sonuç alırsan geri bildirim ister misin?",
-                "Evet; kibarca neyi geliştirebileceğini sorman olgun bir tutumdur.")
+            s("Bu görüşmeden aklımızda kalmasını istediğin tek şey ne?",
+                "En güçlü yönünü ya da en iyi projeni tek cümleyle söyle; yeni bir şey değil, görüşmede anlattığın bir şeyi hatırlat."),
+            s("Bu pozisyonda başarılı olmak için ne gerektiğini düşünüyorsun?",
+                "İlandan iki beceri seç ve sende bunların nasıl olduğunu kısaca göster."),
+            s("Bugünkü görüşmeyi nasıl değerlendiriyorsun?",
+                "Kısa ve olumlu ol; keyif aldığın bir konuyu söyle ve teşekkür et."),
+            s("İşe başlarsan ilk ayda neyi öğrenmeye odaklanırsın?",
+                "Ekibi, kullanılan araçları ve iş süreçlerini öğrenmek gibi somut iki-üç şey söyle."),
+            s("Referans olarak kimleri gösterebilirsin?",
+                "Staj yöneticini ya da proje danışmanı bir hocanı söyle; önceden izinlerini almış ol."),
+            s("Bu işte kendini geliştirmek için hangi konularda eğitim almak istersin?",
+                "Pozisyonla ilgili bir-iki konu söyle (örneğin bir araç ya da sertifika) ve nedenini ekle."),
+            s("Bu görüşmede seni en çok zorlayan soru hangisiydi?",
+                "Dürüstçe bir soru söyle ve şimdi olsa nasıl cevaplayacağını bir cümleyle ekle."),
+            s("Pozisyonla ilgili aklında kalan bir soru işareti var mı?",
+                "Varsa kısaca sor (örneğin çalışma düzeni ya da ekip yapısı); yoksa her şeyin net olduğunu söyleyip teşekkür et."),
+            s("Anlatmaya fırsat bulamadığın bir deneyimin ya da projen var mı?",
+                "Pozisyonla ilgili kısa bir örnek ekle; görüşmede anlattıklarını tekrar etme."),
+            s("Seninle iletişim için en uygun yol ve zaman ne?",
+                "Telefon ya da e-posta söyle, hangi saatlerde ulaşılabileceğini belirt; kısa ve net ol.")
         )
     )
 

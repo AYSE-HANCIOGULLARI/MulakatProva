@@ -7,13 +7,13 @@ import kotlin.math.ceil
 // - Soru kartları her zaman ücretsiz.
 // - Prova, sesli mülakat ve yapay zekâ geri bildirimi Premium'a dahil.
 // - Kullanıcı 7 günlük denemeyi kabul ederse bu süre boyunca Premium açık.
-//   7 gün içinde iptal ederse ücret alınmaz; iptal etmezse deneme sonunda Premium'a geçer (150 TL, demo).
-// - CV PDF ayrıca 60 TL; Premium'a dahil.
+//   7 gün içinde iptal ederse ücret alınmaz; iptal etmezse deneme sonunda Premium'a geçer (159,99 TL, demo).
+// - CV PDF ayrıca 59,99 TL; Premium'a dahil.
 object Erisim {
 
     const val DENEME_GUN = 7
-    const val PREMIUM_FIYAT = "150 TL"
-    const val CV_FIYAT = "60 TL"
+    const val PREMIUM_FIYAT = "159,99 TL"
+    const val CV_FIYAT = "59,99 TL"
 
     private const val GUN_MS = 24L * 60 * 60 * 1000
 

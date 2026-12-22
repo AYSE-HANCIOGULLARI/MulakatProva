@@ -164,4 +164,18 @@ object Tercihler {
         val gun = 24L * 60 * 60 * 1000
         return Math.floorDiv(fark + gun / 2, gun).toInt()
     }
+
+    // Provadaki duygu analizi sonucu: her duygunun kaç karede görüldüğü (DuyguAnalizci.DURUMLAR sırasıyla: Mutlu, Nötr, Gergin)
+    fun duygularKaydet(context: Context, provaId: Int, sayilar: IntArray) {
+        tercih(context).edit().putString("duygu3_$provaId", sayilar.joinToString(",")).apply()
+    }
+
+    fun duygular(context: Context, provaId: Int): IntArray? =
+        tercih(context).getString("duygu3_$provaId", null)?.split(",")?.mapNotNull { it.toIntOrNull() }?.toIntArray()
+
+    fun duyguSorunuKaydet(context: Context, provaId: Int, neden: String) {
+        tercih(context).edit().putString("duygu_sorun_$provaId", neden).apply()
+    }
+
+    fun duyguSorunu(context: Context, provaId: Int): String? = tercih(context).getString("duygu_sorun_$provaId", null)
 }

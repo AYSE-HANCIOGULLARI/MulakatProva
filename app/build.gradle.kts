@@ -79,5 +79,7 @@ dependencies {
     implementation("com.google.mlkit:face-detection:16.1.7")
     // CV kontrolünde PDF sayfasındaki yazıyı okumak için (cihaz üstünde çalışır, internet gerekmez)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Görüntü İşleme projesindeki duygu modelini (TensorFlow Lite) provada çalıştırmak için
+    implementation("com.google.ai.edge.litert:litert:1.4.0")
 
 }

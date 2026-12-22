@@ -40,8 +40,8 @@ class OdemeActivity : AppCompatActivity() {
     companion object {
         const val MOD = "mod"
         const val MOD_DENEME = "deneme"     // bugün 0 TL, deneme başlar
-        const val MOD_PREMIUM = "premium"   // 150 TL
-        const val MOD_CV = "cv"             // 60 TL
+        const val MOD_PREMIUM = "premium"   // 159,99 TL
+        const val MOD_CV = "cv"             // 59,99 TL
     }
 
     private lateinit var edtIsim: EditText

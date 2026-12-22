@@ -18,11 +18,16 @@ class ProvaFragment : Fragment(R.layout.fragment_prova) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val alan = Tercihler.alan(requireContext()) ?: ""
 
-        view.findViewById<TextView>(R.id.txtProvaAlt).text = "$alan · 10 soru · yaklaşık 15 dakika"
         view.findViewById<View>(R.id.btnProva).setOnClickListener {
-            startActivity(Intent(requireContext(), ProvaActivity::class.java))
+            // Prova Premium'a dahil: deneme ya da Premium yoksa doğrudan üyelik ekranı açılır
+            if (Erisim.premiumAcik(requireContext())) {
+                startActivity(Intent(requireContext(), ProvaActivity::class.java))
+            } else {
+                android.widget.Toast.makeText(requireContext(), "Prova Premium'a dahil. Önce denemeyi başlat.",
+                    android.widget.Toast.LENGTH_SHORT).show()
+                startActivity(Intent(requireContext(), UyelikActivity::class.java))
+            }
         }
         view.findViewById<View>(R.id.btnTumunuSil).setOnClickListener { tumunuSilmeyiSor() }
         view.findViewById<View>(R.id.satirSesliMulakat).setOnClickListener {
@@ -43,6 +48,10 @@ class ProvaFragment : Fragment(R.layout.fragment_prova) {
 
     override fun onResume() {
         super.onResume()
+        // Üyelik durumu her dönüşte yenilenir; prova açık mı kapalı mı kullanıcı görsün
+        val alan = Tercihler.alan(requireContext()) ?: ""
+        view?.findViewById<TextView>(R.id.txtProvaAlt)?.text =
+            "$alan · 10 soru · yaklaşık 15 dakika\nÜyelik: ${Erisim.durumYazisi(requireContext())}"
         provalariGoster()
     }
 

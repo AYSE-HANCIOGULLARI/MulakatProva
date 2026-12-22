@@ -10,6 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -43,6 +44,7 @@ class ProvaSonucActivity : AppCompatActivity() {
             }
             val cevaplar = dao.cevaplar(id)
             goster(prova, cevaplar)
+            duygulariGoster(prova.id)
             puanDokumuGoster(prova, cevaplar)
             karsilastir(prova, dao.oncekiProva(prova.tarih))
             findViewById<View>(R.id.btnYapayZeka).setOnClickListener { yapayZekaOnayi(prova, cevaplar) }
@@ -181,6 +183,71 @@ class ProvaSonucActivity : AppCompatActivity() {
             satirlar.add("Kameraya bakış yüzde ${onceki.kameraOrani} → ${p.kameraOrani}")
         }
         txt.text = satirlar.joinToString("\n")
+    }
+
+    // Provada saniyede bir kare duygu modeline verildi; burada en sık görülen duygular çubukla gösterilir.
+    // Model Görüntü İşleme dersindeki Duygu Analizi projesinden geliyor; sonuç puanı etkilemez.
+    private fun duygulariGoster(provaId: Int) {
+        val liste = findViewById<LinearLayout>(R.id.duyguListesi)
+        val sayilar = Tercihler.duygular(this, provaId)
+        if (sayilar == null || sayilar.sum() == 0) {
+            // Sonuç yoksa nedeni gösterilir (model yüklenemedi, yüz görülmedi gibi)
+            val neden = Tercihler.duyguSorunu(this, provaId) ?: return
+            liste.removeAllViews()
+            liste.addView(TextView(this).apply {
+                text = "Bu provada duygu analizi yapılamadı.\nNeden: $neden"
+                textSize = 14f
+                setTextColor(ContextCompat.getColor(this@ProvaSonucActivity, R.color.gri))
+            })
+            findViewById<View>(R.id.duyguKutusu).visibility = View.VISIBLE
+            return
+        }
+        val toplam = sayilar.sum()
+        liste.removeAllViews()
+        if (sayilar.size != DuyguAnalizci.DURUMLAR.size) return
+        val sirali = sayilar.indices.sortedByDescending { sayilar[it] }
+        sirali.forEach { i ->
+            val oran = sayilar[i] * 100 / toplam
+            val satir = LinearLayout(this)
+            satir.orientation = LinearLayout.HORIZONTAL
+            satir.gravity = android.view.Gravity.CENTER_VERTICAL
+            satir.setPadding(0, dp(5), 0, dp(5))
+            val ad = TextView(this)
+            ad.text = DuyguAnalizci.DURUMLAR[i]
+            ad.textSize = 14f
+            ad.setTextColor(ContextCompat.getColor(this, R.color.patlican))
+            satir.addView(ad, LinearLayout.LayoutParams(dp(74), LinearLayout.LayoutParams.WRAP_CONTENT))
+            val cubuk = com.google.android.material.progressindicator.LinearProgressIndicator(this)
+            cubuk.max = 100
+            cubuk.progress = oran
+            cubuk.trackThickness = dp(10)
+            cubuk.trackCornerRadius = dp(5)
+            cubuk.setIndicatorColor(ContextCompat.getColor(this, when (i) { DuyguAnalizci.MUTLU -> R.color.lime_koyu; DuyguAnalizci.NOTR -> R.color.toz_mor; else -> R.color.erik }))
+            cubuk.trackColor = ContextCompat.getColor(this, R.color.cizgi)
+            satir.addView(cubuk, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            val yuzde = TextView(this)
+            yuzde.text = "%$oran"
+            yuzde.textSize = 14f
+            yuzde.gravity = android.view.Gravity.END
+            yuzde.setTextColor(ContextCompat.getColor(this, R.color.gri))
+            satir.addView(yuzde, LinearLayout.LayoutParams(dp(48), LinearLayout.LayoutParams.WRAP_CONTENT))
+            liste.addView(satir)
+        }
+        val gergin = sayilar[DuyguAnalizci.GERGIN] * 100 / toplam
+        val yorum = when {
+            gergin >= 30 -> "Gergin görünen anlar çok. Cevaptan önce bir nefes almak ve omuzları gevşetmek yardımcı olur."
+            sirali.first() == DuyguAnalizci.MUTLU -> "Çoğunlukla rahat ve sıcak görünüyorsun; bu görüşmecide olumlu bir izlenim bırakır."
+            else -> "Çoğunlukla sakin ve nötr görünüyorsun. Kendini tanıtırken ve teşekkür ederken gülümsemek sıcaklık katar."
+        }
+        val not = TextView(this)
+        not.text = "$yorum\n\n$toplam kare incelendi (konuşmadığın kısa anlarda). Gülümseme ML Kit ile, gerginlik Görüntü İşleme dersinde eğittiğim " +
+                "duygu modeliyle (MobileNetV2, test doğruluğu %65) ölçüldü. Model yanılabilir; sonuç puanı etkilemez."
+        not.textSize = 13f
+        not.setLineSpacing(dp(2).toFloat(), 1f)
+        not.setTextColor(ContextCompat.getColor(this, R.color.gri))
+        not.setPadding(0, dp(10), 0, 0)
+        liste.addView(not)
+        findViewById<View>(R.id.duyguKutusu).visibility = View.VISIBLE
     }
 
     private fun goster(p: ProvaSonucu, cevaplar: List<ProvaCevap>) {

@@ -2,6 +2,9 @@ package com.ayse.mulakatprova
 
 import android.Manifest
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Matrix
+import android.graphics.Rect
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -83,6 +86,15 @@ class ProvaActivity : AppCompatActivity() {
     private var hareketKare = 0
     private var oncekiY: Float? = null
 
+    // Duygu analizi (Görüntü İşleme projesindeki model): saniyede bir kare, sonuçlar sayılır
+    private var duyguAnalizci: DuyguAnalizci? = null
+    private var duyguDenendi = false
+    private var sonDuyguZamani = 0L
+    private val duyguSayilari = IntArray(DuyguAnalizci.DURUMLAR.size)
+    @Volatile private var sonSesZamani = 0L         // en son konuşma sesi duyulan an (duygu sadece sessiz anlarda ölçülür)
+    @Volatile private var duyguDenemesi = 0          // modele gönderilmek istenen kare sayısı
+    @Volatile private var duyguSorunu: String? = null // sonuç çıkmazsa nedeni (sonuç ekranında gösterilir)
+
     private lateinit var txtSoruSayac: TextView
     private lateinit var txtSure: TextView
     private lateinit var txtKameraDurum: TextView
@@ -92,6 +104,7 @@ class ProvaActivity : AppCompatActivity() {
     private lateinit var txtNot: TextView
     private lateinit var btnCevap: Button
     private lateinit var onizleme: PreviewView
+    private val txtDuyguCanli by lazy { findViewById<TextView>(R.id.txtDuyguCanli) }
 
     // Kamera ve mikrofon izni birlikte istenir; verilmeyen kısım atlanır.
     private val izinIste = registerForActivityResult(
@@ -164,22 +177,24 @@ class ProvaActivity : AppCompatActivity() {
             tum.filter { Alanlar.kategoriSirasi(alan, it) == k && it.konu !in haric && sorular.none { s -> s.id == it.id } }
                 .randomOrNull()
 
-        // 1-2: açılış. Görüşmeler hemen hep "Kendinden bahseder misin?" ile başlar.
+        // Sıra gerçek bir görüşme gibi: önce 5 genel soru, sonra teknik sorular, en sonda vaka ve kapanış.
+        // 1-5: genel sorular. Görüşmeler hemen hep "Kendinden bahseder misin?" ile başlar.
         ekle(tum.firstOrNull { it.soru == "Kendinden bahseder misin?" } ?: konudan("Tanışma ve özgeçmiş"))
         ekle(konudan("Motivasyon ve şirket uyumu"))
-        // 3-4: iki farklı teknik konu
-        val teknik1 = kategoriden(1); ekle(teknik1)
-        val teknik2 = kategoriden(1, setOfNotNull(teknik1?.konu)); ekle(teknik2)
-        // 5: geçmişten bir olay (STAR)
         ekle(konudan("Bir zamanı anlat (STAR)"))
-        // 6: üçüncü teknik konu
-        ekle(kategoriden(1, setOfNotNull(teknik1?.konu, teknik2?.konu)))
-        // 7: vaka
-        ekle(kategoriden(3))
-        // 8: durumsal ya da zor soru
-        ekle(konudan(listOf("Durumsal sorular", "Zor sorular").random()))
-        // 9-10: maaş ve kapanış
+        ekle(konudan("Durumsal sorular"))
         ekle(konudan("Maaş ve çalışma şartları"))
+        // 6-8: üç farklı konudan teknik soru. Her konunun ilk üç sorusu temel sorular olduğu için
+        // sadece onlardan seçilir; prova çok zorlaşmasın.
+        fun temelTeknik(haric: Set<String>) = tum.filter {
+            Alanlar.kategoriSirasi(alan, it) == 1 && it.sira <= 2 && it.konu !in haric && sorular.none { s -> s.id == it.id }
+        }.randomOrNull() ?: kategoriden(1, haric)
+        val teknik1 = temelTeknik(emptySet()); ekle(teknik1)
+        val teknik2 = temelTeknik(setOfNotNull(teknik1?.konu)); ekle(teknik2)
+        ekle(temelTeknik(setOfNotNull(teknik1?.konu, teknik2?.konu)))
+        // 9: vaka. Vakanın sadece ilk sorusu seçilir; diğerleri ilk soruya bağlı olduğu için tek başına anlamsız kalır.
+        ekle(tum.filter { Alanlar.kategoriSirasi(alan, it) == 3 && it.sira == 0 && sorular.none { s -> s.id == it.id } }.randomOrNull())
+        // 10: kapanış
         ekle(konudan("Kapanış"))
     }
 
@@ -217,6 +232,7 @@ class ProvaActivity : AppCompatActivity() {
 
     private fun cevabaBasla() {
         cevapVeriyor = true
+        duyguEtiketi("Duygu: ölçülüyor")  // etiket cevap başlar başlamaz görünsün
         metin.clear()
         kismiMetin = ""
         hataSayisi = 0
@@ -322,7 +338,8 @@ class ProvaActivity : AppCompatActivity() {
 
         override fun onReadyForSpeech(params: Bundle?) {}
         override fun onBeginningOfSpeech() {}
-        override fun onRmsChanged(rmsdB: Float) {}
+        // Ses seviyesi yüksekse konuşuyor sayılır; duygu analizi bu anlarda yapılmaz
+        override fun onRmsChanged(rmsdB: Float) { if (rmsdB > 5f) sonSesZamani = SystemClock.elapsedRealtime() }
         override fun onBufferReceived(buffer: ByteArray?) {}
         override fun onEndOfSpeech() {}
         override fun onEvent(eventType: Int, params: Bundle?) {}
@@ -362,7 +379,10 @@ class ProvaActivity : AppCompatActivity() {
         }
         val girdi = InputImage.fromMediaImage(medya, kare.imageInfo.rotationDegrees)
         dedektor.process(girdi)
-            .addOnSuccessListener { yuzler -> yuzleriDegerlendir(yuzler) }
+            .addOnSuccessListener { yuzler ->
+                yuzleriDegerlendir(yuzler)
+                duyguIcinKareAl(kare, yuzler)
+            }
             .addOnFailureListener {
                 txtKameraDurum.text = "Yüz analizi yapılamadı"
                 txtKameraDurum.visibility = View.VISIBLE
@@ -392,6 +412,61 @@ class ProvaActivity : AppCompatActivity() {
         if ((yuz.smilingProbability ?: 0f) > 0.6f) gulumsemeKare++
         oncekiY?.let { if (abs(yuz.headEulerAngleY - it) > 3f) hareketKare++ }
         oncekiY = yuz.headEulerAngleY
+    }
+
+    // Kameranın sağ üstündeki canlı duygu etiketi
+    private fun duyguEtiketi(yazi: String) {
+        if (isFinishing || isDestroyed) return
+        txtDuyguCanli.text = yazi
+        txtDuyguCanli.visibility = View.VISIBLE
+    }
+
+    // Cevap verilirken saniyede bir, yüzün olduğu kare duygu modeline gönderilir. Kare burada (kapanmadan önce)
+    // resme çevrilir; model kamera iş parçacığında çalışır, ekran akıcı kalır. Bir hata olursa sadece atlanır.
+    private fun duyguIcinKareAl(kare: ImageProxy, yuzler: List<Face>) {
+        if (!cevapVeriyor) return
+        val yuz = yuzler.maxByOrNull { it.boundingBox.width() }
+        if (yuz == null) { runOnUiThread { duyguEtiketi("Duygu: yüz aranıyor") }; return }
+        val simdi = SystemClock.elapsedRealtime()
+        if (simdi - sonDuyguZamani < 500) return
+        // Konuşurken ağız açıldığı için model yanlışlıkla Şaşkın der; sadece cümle aralarındaki sessiz anlar ölçülür.
+        // Ortam gürültülüyse sessiz an hiç yakalanmayabilir; bu yüzden 1,5 saniyedir ölçüm yoksa yine de ölçülür.
+        if (simdi - sonSesZamani < 700 && simdi - sonDuyguZamani < 1500) return
+        sonDuyguZamani = simdi
+        duyguDenemesi++
+        val resim = try { kare.toBitmap() } catch (t: Throwable) {
+            duyguSorunu = "Kamera karesi resme çevrilemedi (${t.javaClass.simpleName})"; return
+        }
+        val donus = kare.imageInfo.rotationDegrees
+        val kutu = Rect(yuz.boundingBox)
+        val gulumseme = yuz.smilingProbability
+        kameraIs.execute {
+            try {
+                if (!duyguDenendi) {
+                    duyguDenendi = true
+                    duyguAnalizci = DuyguAnalizci.olustur(this)
+                    if (duyguAnalizci == null) {
+                        duyguSorunu = "Model yüklenemedi: ${DuyguAnalizci.sonHata ?: "bilinmeyen neden"}"
+                        runOnUiThread { duyguEtiketi("Duygu modeli açılamadı") }
+                    }
+                }
+                val analizci = duyguAnalizci ?: return@execute
+                // ML Kit yüz kutusunu dik görüntüye göre verir; kareyi de aynı açıyla döndürüyoruz
+                val dik = if (donus == 0) resim else
+                    Bitmap.createBitmap(resim, 0, 0, resim.width, resim.height, Matrix().apply { postRotate(donus.toFloat()) }, true)
+                val olasiliklar = analizci.tahmin(dik, kutu)
+                if (olasiliklar == null) duyguSorunu = "Yüz çok küçük ya da kenarda kaldı"
+                else {
+                    val sonuc = analizci.karar(olasiliklar, gulumseme)
+                    synchronized(duyguSayilari) { duyguSayilari[sonuc]++ }
+                    runOnUiThread { duyguEtiketi("Duygu: ${DuyguAnalizci.DURUMLAR[sonuc]}") }
+                }
+            } catch (t: Throwable) {
+                // duygu analizi isteğe bağlı; hata provayı etkilemez, nedeni sonuç ekranında yazılır
+                duyguSorunu = "${t.javaClass.simpleName}: ${t.message}"
+                android.util.Log.w("DuyguAnalizi", "Tahmin yapılamadı", t)
+            }
+        }
     }
 
     // ---------- Sonuç ----------
@@ -432,6 +507,10 @@ class ProvaActivity : AppCompatActivity() {
                 )
             ).toInt()
             dao.cevaplariEkle(cevaplar.map { it.copy(provaId = id) })
+            val duygular = synchronized(duyguSayilari) { duyguSayilari.copyOf() }
+            if (duygular.sum() > 0) Tercihler.duygularKaydet(this@ProvaActivity, id, duygular)
+            else Tercihler.duyguSorunuKaydet(this@ProvaActivity, id,
+                duyguSorunu ?: if (duyguDenemesi == 0) "Cevap verirken kamerada yüz görülmedi" else "Sonuç alınamadı")
 
             val sonuc = Intent(this@ProvaActivity, ProvaSonucActivity::class.java)
             sonuc.putExtra(ProvaSonucActivity.PROVA_ID, id)
@@ -447,6 +526,7 @@ class ProvaActivity : AppCompatActivity() {
         tanima?.destroy()
         // Premium yoksa ekran hiç kurulmadan kapanır; o durumda kamera nesneleri de oluşmamıştır
         if (::kameraIs.isInitialized) {
+            kameraIs.execute { duyguAnalizci?.kapat() }
             dedektor.close()
             kameraIs.shutdown()
         }

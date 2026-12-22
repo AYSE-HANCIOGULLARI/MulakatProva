@@ -73,6 +73,21 @@
             android:textColor="@color/patlican"
             android:textSize="13sp"
             android:textStyle="bold" />
+
+        <!-- Canlı duygu etiketi (Görüntü İşleme modeli), cevap verirken görünür -->
+        <TextView
+            android:id="@+id/txtDuyguCanli"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_hap_zemin"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="@color/patlican"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </FrameLayout>
 
     <!-- Soru ve canlı metin -->

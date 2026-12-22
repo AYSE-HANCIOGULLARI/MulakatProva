@@ -245,6 +245,31 @@
                     app:iconGravity="textStart" />
             </LinearLayout>
 
+            <!-- Duygu analizi: Görüntü İşleme projesindeki modelin sonucu (kodda doldurulur, veri yoksa gizli) -->
+            <LinearLayout
+                android:id="@+id/duyguKutusu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Yazi.BolumBasligi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Duygu analizi" />
+
+                <LinearLayout
+                    android:id="@+id/duyguListesi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_kart"
+                    android:orientation="vertical"
+                    android:padding="16dp" />
+            </LinearLayout>
+
             <TextView
                 style="@style/Yazi.BolumBasligi"
                 android:layout_width="wrap_content"
