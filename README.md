@@ -8,13 +8,13 @@ Uygulamada üç şey yapılabiliyor: soru kartlarıyla çalışmak, telefon ya d
 
 İlk açılışta kullanıcıya hangi alanda mülakata gireceği soruluyor. Yazılım tarafında "Yazılım geliştirme" ve "Veri analizi", yönetim tarafında "İş analisti / ERP" ve "Proje yönetimi" var. Ardından mülakat tarihi seçiliyor; tarih henüz belli değilse "Henüz belli değil" denip geçilebiliyor, sonra Bugün ekranındaki takvim düğmesinden eklenebiliyor.
 
-Ana ekranda alt menüde beş sekme var (tablette bu menü sol tarafta dikey duruyor):
+Ana ekranda 5 sekme var: Bugün, Kartlar, Prova, Ajanda ve İlerleme. Menü telefonda altta, tablette sol tarafta dikey duruyor.
 
 **Bugün** ekranında dört renkli karo var: İK mülakatı, Teknik, Davranışsal ve Vaka. Karoya dokununca o kategoride henüz çalışılmamış ilk konu açılıyor. Altında provaya hızlı giriş, günlük 10 kartlık hedef ve seri (üst üste kaç gün çalışıldığı) görünüyor. Üstte mülakata kaç gün kaldığı yazıyor. En altta "Hazırlık araçları" var: STAR hikâye defteri, rozetler ve görüşmeciye sorulacak sorular.
 
 **Kartlar** ekranında bütün konular kategorilere göre sıralı. Her alan için 140 kart var: 50 İK, 50 teknik, 20 davranışsal ve 20 vaka sorusu. Teknik sorular derste gördüğüm konulara göre seçildi; örneğin yazılım tarafında Python, Java, C#, Spring Boot, SQL ve HTML/CSS. Kartta önce sadece soru var; hoparlör simgesine basınca soru sesli okunuyor. Kullanıcı önce yüksek sesle cevaplıyor, sonra "Cevabı göster"e basıyor: kart dönüyor ve cevabın nasıl kurulacağı açılıyor. "Örnek cevabı göster" ile yapay zekâ o soru için kısa bir örnek cevap yazıyor; bu cevap telefonda saklandığı için ikinci seferde internetsiz de görünüyor. Kartı "Biliyorum", "Emin değilim" ya da "Bilmiyorum" diye işaretliyorsun. Kartlar aralıklı tekrar mantığıyla yeniden soruluyor: "Bilmiyorum" denen kart ertesi gün, "Emin değilim" denen 3 gün sonra, "Biliyorum" denen 7 gün sonra "Bugünkü tekrar" kutusuna düşüyor. Ayrı bir tarih alanı tutulmuyor; kartın işaretlendiği zamandan hesaplanıyor. Yıldızla işaretlediğin sorular da Favori sorular kutusuna gidiyor.
 
-**Prova** ekranı uygulamanın asıl kısmı. "Provaya gir" deyince gerçek bir mülakatın sırasıyla 10 soru geliyor: önce beş genel soru (tanışma, motivasyon, bir STAR sorusu, bir durumsal soru, maaş), sonra üç farklı konudan teknik soru, bir vaka ve en sonda kapanış. Teknik sorular her konunun ilk üç temel sorusundan seçiliyor, böylece prova fazla zorlaşmıyor. Vakadan sadece ilk soru geliyor; diğer soruları ilkine bağlı olduğu için kartlarda sırasıyla çalışılıyor. Her konudan rastgele seçildiği için her prova farklı. Ön kamera açılıyor, soru ekranda yazıyor. "Cevaplamaya başla"ya basınca 2 dakikalık sayaç başlıyor ve konuştukların canlı olarak yazıya dökülüyor. Cevap bitince sonraki soruya geçiliyor. On soru bitince sonuç ekranı açılıyor.
+**Prova** ekranı uygulamanın asıl kısmı. "Provaya gir" deyince gerçek bir mülakatın sırasıyla 10 soru geliyor: önce beş genel soru (tanışma, motivasyon, bir STAR sorusu, bir durumsal soru, maaş), sonra üç farklı konudan teknik soru, bir vaka ve en sonda kapanış. Teknik sorular her konunun ilk üç temel sorusundan seçiliyor, böylece prova fazla zorlaşmıyor. Vakadan sadece ilk soru geliyor; diğer soruları ilkine bağlı olduğu için kartlarda sırasıyla çalışılıyor. Her konudan rastgele seçildiği için her prova farklı. Ön kamera açılıyor, soru ekranda yazıyor. "Cevaplamaya başla"ya basınca 2 dakikalık sayaç başlıyor ve konuştukların canlı olarak yazıya dökülüyor. Kameranın sağ üstünde yüz ifadesine göre Mutlu, Nötr ya da Gergin yazan bir duygu etiketi görünüyor. Cevap bitince sonraki soruya geçiliyor. On soru bitince sonuç ekranı açılıyor.
 
 **Ajanda** ekranında dört sekme var. "Hazırlık" sekmesinde mülakattan önce yapılacakların listesi var (şirketi araştırmak, CV'yi gözden geçirmek, kıyafeti hazırlamak gibi), işaretlenenler kaydediliyor. "O gün" sekmesinde o gün için adım adım bir plan ve heyecanlanınca kullanılacak 1 dakikalık nefes egzersizi var (4 saniye al, 4 saniye tut, 6 saniye ver). "Sen sor" sekmesinde mülakatın sonundaki "Sizin bir sorunuz var mı?" kısmı için dokuz soru ve sormaktan kaçınılması gerekenler var. "Sonrası" sekmesi mülakattan sonraki teşekkür maili için: ne zaman gönderileceği, mailin dört parçası, kaçınılacaklar ve hazır bir şablon. Şablon CV'deki ad ve hedef pozisyonla dolduruluyor; görüşmecinin adı ve görüşmede konuşulan bir konu yazılınca maile ekleniyor. Metin kopyalanabiliyor ya da konu satırıyla birlikte e-posta uygulamasında açılabiliyor. Ekranın üstünde mülakat hatırlatmasını açıp kapatan bir anahtar var.
 
@@ -34,7 +34,9 @@ Kamera tarafında CameraX ile ön kameradan gelen her kare ML Kit'in yüz algıl
 - Gülümseme: gülümseme olasılığının yüzde 60'ı geçtiği karelerin oranı.
 - Baş hareketi: başın bir kareden diğerine 3 dereceden fazla döndüğü karelerin oranı.
 
-Burada bir sınır var: ML Kit göz bebeğinin nereye baktığını ölçemiyor, sadece başın yönünü ölçüyor. Yani "kameraya bakıyor" aslında "başı kameraya dönük" demek.
+Yüz ifadesi için bir de duygu analizi var. Görüntü İşleme dersinde eğittiğim model ile ML Kit'in gülümseme ölçümü birlikte kullanılıyor ve ifade üç durumdan biri olarak gösteriliyor: Mutlu, Nötr ya da Gergin. Sonuç ekranında bu üç durumun oranı ve kısa bir yorum çıkıyor. Duygu analizi puanı etkilemiyor. Nasıl çalıştığı aşağıda, "Duygu analizi: Görüntü İşleme projesiyle bağlantı" bölümünde.
+
+Kameraya bakışta bir sınır var: ML Kit göz bebeğinin nereye baktığını ölçemiyor, sadece başın yönünü ölçüyor. Yani "kameraya bakıyor" aslında "başı kameraya dönük" demek.
 
 Sonuç ekranında puanın altında önceki provayla karşılaştırma da çıkıyor: puan kaç arttı ya da azaldı, kaç tane daha az dolgu kelime kullanıldı, kameraya bakış oranı nasıl değişti.
 
@@ -52,7 +54,7 @@ Mülakat tarihi seçildiyse mülakattan bir gün önce saat 20.00'de "Yarın mü
 
 ## Mülakat asistanı (MulakatAi)
 
-Sonuç ekranındaki puanı ve yorumları `MulakatAi` nesnesi üretiyor. Derste gördüğümüz `DiyetAi` örneğindeki gibi kural tabanlı çalışıyor, yani internete ya da bir yapay zekâ servisine bağlanmıyor. 100 puandan başlıyor ve ölçümlere göre puan düşüyor. Örneğin dolgu kelimeler toplam kelimelerin yüzde 8'ini geçerse 15 puan, kameraya bakış yüzde 40'ın altındaysa 12 puan düşüyor.
+Sonuç ekranındaki puanı ve yorumları `MulakatAi` nesnesi üretiyor. Kural tabanlı çalışıyor, yani internete ya da bir yapay zekâ servisine bağlanmıyor. 100 puandan başlıyor ve ölçümlere göre puan düşüyor. Örneğin dolgu kelimeler toplam kelimelerin yüzde 8'ini geçerse 15 puan, kameraya bakış yüzde 40'ın altındaysa 12 puan düşüyor.
 
 Sonuç ekranında "Puan nasıl hesaplandı" bölümü, 100'den başlayıp hangi nedenle kaç puan düştüğünü satır satır gösteriyor. Bu puan konuşmayı ve duruşu ölçüyor, cevabın içeriğinin doğruluğunu ölçmüyor; içerik için yapay zekâ her cevaba 10 üzerinden puan veriyor.
 
@@ -79,27 +81,27 @@ Görüşmeci her seferinde önceki bütün konuşmayı görüyor, böylece cevap
 
 ## Duygu analizi: Görüntü İşleme projesiyle bağlantı
 
-Görüntü İşleme dersinde ayrı bir proje olarak yüz ifadesinden duygu tahmin eden bir model eğittim (Duygu Analizi, MobileNetV2, test doğruluğu %65). Bu modeli mülakat provasında da kullanmayı denedim. İki proje birleştirilmedi; sadece eğitilmiş model buraya taşındı.
+Görüntü İşleme dersinde ayrı bir proje olarak yüz ifadesinden duygu tahmin eden bir model eğittim (Duygu Analizi, MobileNetV2, test doğruluğu %65). Bu modeli mülakat provasında da kullandım. İki proje birleştirilmedi; sadece eğitilmiş model buraya taşındı.
 
 Model Python'da TensorFlow Lite'a çevrildi (`tflite_cevir.py`, Duygu Analizi klasöründe) ve `assets/duygu_model.tflite` olarak uygulamaya eklendi. ML Kit'in bulduğu yüz, Python projesindeki ön işlemenin aynısıyla hazırlanıyor (kare kırpma, gri ton, 96×96, histogram eşitleme) ve modele veriliyor.
 
 İlk denemede model tek başına mülakat ortamında yeterince doğru çalışmadı: eğitim verisi çoğunlukla abartılı, poz verilmiş ifadelerden oluştuğu için sakin ve konuşan yüzlerde sık sık "Şaşkın" diyordu. Bu yüzden karma bir yöntem kullanılıyor:
 
-- Ölçüm sadece konuşmadığın kısa anlarda yapılıyor (ses tanımanın verdiği ses seviyesine bakılıyor), çünkü konuşurken açılan ağız modeli yanıltıyor.
+- Ölçüm ağırlıklı olarak konuşmadığın kısa anlarda yapılıyor (ses tanımanın verdiği ses seviyesine bakılıyor), çünkü konuşurken açılan ağız modeli yanıltıyor. Uzun süre hiç ara verilmezse etiket donmasın diye 1,5 saniyede bir yine ölçülüyor.
 - **Mutlu:** ML Kit'in gülümseme olasılığı yüksekse.
-- **Gergin:** gülümseme yokken modelin olumsuz duygulara (Kızgın, İğrenme, Korku, Üzgün) verdiği toplam olasılık kişinin kendi normalinden belirgin şekilde yüksekse. Herkesin düz yüzü model için farklı göründüğü için (bazı yüzler sakinken bile üzgün ya da kızgın okunuyor) provanın ilk altı ölçümü o kişinin normali kabul ediliyor; gergin sayılmak için bu normalin en az 0,20 üstüne çıkmak gerekiyor. Kaş çatmak model için çoğunlukla Kızgın olduğu için o da gerginliğe sayılıyor.
+- **Gergin:** gülümseme yokken modelin olumsuz duygulara (Kızgın, İğrenme, Korku, Üzgün) verdiği toplam olasılık kişinin kendi normalinden belirgin şekilde yüksekse. Herkesin düz yüzü model için farklı göründüğü için (bazı yüzler sakinken bile üzgün ya da kızgın okunuyor) provanın ilk altı ölçümü o kişinin normali kabul ediliyor; gergin sayılmak için bu normalin en az 0,20 üstüne ve en az 0,55'e çıkmak gerekiyor. Kaş çatmak model için çoğunlukla Kızgın olduğu için o da gerginliğe sayılıyor.
 - **Nötr:** diğer durumlarda.
 - Gergin denmesi için son üç ölçümün en az ikisinin gergin olması gerekiyor, tek bir yanlış kare yetmiyor. Yüz düzelince Nötr ya da Mutlu beklemeden gösteriliyor.
 
 Prova sırasında kameranın sağ üstünde canlı bir etiket var; sonuç ekranındaki "Duygu analizi" bölümünde üç durumun oranı çubukla gösteriliyor ve kısa bir yorum yazılıyor (örneğin gergin anlar çoksa nefes almak öneriliyor).
 
-Bu bölüm sadece bilgi veriyor, prova puanını etkilemiyor; model %65 doğrulukta olduğu için yanılabilir. Model dosyası yoksa ya da cihazda çalışmazsa prova eskisi gibi devam ediyor ve bölüm görünmüyor.
+Bu bölüm sadece bilgi veriyor, prova puanını etkilemiyor; model %65 doğrulukta olduğu için yanılabilir. Model dosyası yoksa ya da cihazda çalışmazsa prova yine devam ediyor; sonuç ekranında analizin neden yapılamadığı yazıyor.
 
 ## CV hazırlama ve kontrol
 
 Bugün ekranında "CV" seçilince iki araç çıkıyor.
 
-**CV hazırla** altı adımlı bir sihirbaz: kişisel bilgiler, hedef, deneyim ve projeler, eğitim, beceriler ve diller, ek bilgiler. Üstteki çubuk hangi adımda olunduğunu gösteriyor. Hedef pozisyon ve mesleki beceriler seçilen alana göre hap düğmeler olarak öneriliyor; deneyim, okul, program, dil ve belgeler kart olarak listeleniyor ve küçük bir pencereden ekleniyor. Her şey telefonda JSON olarak saklandığı için yarıda bırakılıp sonra devam edilebiliyor. Adımlar tek bir ekranda, `CvArayuz` nesnesindeki ortak parçalarla kodda kuruluyor; altı adım için altı ayrı uzun XML yazmak yerine bu yolu seçtim.
+**CV hazırla** altı adımlı bir form: kişisel bilgiler, hedef, deneyim ve projeler, eğitim, beceriler ve diller, ek bilgiler. Üstteki çubuk hangi adımda olunduğunu gösteriyor. Hedef pozisyon ve mesleki beceriler seçilen alana göre hap düğmeler olarak öneriliyor; deneyim, okul, program, dil ve belgeler kart olarak listeleniyor ve küçük bir pencereden ekleniyor. Her şey telefonda JSON olarak saklandığı için yarıda bırakılıp sonra devam edilebiliyor. Adımlar tek bir ekranda, `CvArayuz` nesnesindeki ortak parçalarla kodda kuruluyor; altı adım için altı ayrı uzun XML yazmak yerine bu yolu seçtim.
 
 Son kontrolde bütün bilgiler özetleniyor; eksik olan satırda uyarı işareti çıkıyor ve satıra dokununca o adıma dönülüyor. Buradan iki yol var:
 
@@ -120,16 +122,16 @@ Yapay zekâya ulaşılamazsa (internet yok, anahtar yok ya da servis 25 saniyede
 - Tarihler tek biçimde mi yazılmış
 - Anahtar kelimeler: seçilen alanın temel kelimeleri (yazılımda Python, Java, SQL, Git gibi)
 
-Sonuç "geçer" ya da puan olarak değil, tamamlanan ve uyarı verilen maddeler olarak gösteriliyor, çünkü şirketlerin ATS programları farklı. "Alanlara yerleştir" düğmesi okunan metindeki ad, e-posta, telefon, bağlantılar, okul ve becerileri CV sihirbazına aktarıyor; böylece eski CV'den yeni CV'ye geçiş kolaylaşıyor. Kontrol yapay zekâ kullanmıyor ve CV telefondan çıkmıyor.
+Sonuç "geçer" ya da puan olarak değil, tamamlanan ve uyarı verilen maddeler olarak gösteriliyor, çünkü şirketlerin ATS programları farklı. "Alanlara yerleştir" düğmesi okunan metindeki ad, e-posta, telefon, bağlantılar, okul ve becerileri CV formuna aktarıyor; böylece eski CV'den yeni CV'ye geçiş kolaylaşıyor. Kontrol yapay zekâ kullanmıyor ve CV telefondan çıkmıyor.
 
 ## Kullandığım teknolojiler
 
 | Ne | Neden |
 |---|---|
-| Kotlin, XML layout | Ekranların görünüşü XML dosyalarında, çalışma mantığı Kotlin kodunda; ikisi ayrı tutuluyor |
-| Activity ve Fragment | Ana ekrandaki beş sekme Fragment; kart, prova, tarih seçimi gibi ekranlar ayrı Activity |
+| Kotlin, XML layout | Ekranların görünüşü XML dosyalarında, çalışma mantığı Kotlin kodunda; CV adımları gibi tekrar eden kısımlar kodda kuruluyor |
+| Activity ve Fragment | Ana ekrandaki 5 sekme (Bugün, Kartlar, Prova, Ajanda, İlerleme) Fragment; kart, prova, tarih seçimi gibi ekranlar ayrı Activity |
 | Room | Sorular, kartların durumu ve prova sonuçları telefondaki veri tabanında tutuluyor |
-| SharedPreferences | Seçilen alan, mülakat tarihi, seri gibi küçük ayarlar için |
+| SharedPreferences | Seçilen alan, mülakat tarihi, seri gibi küçük ayarlar ve CV bilgileri (JSON olarak) için |
 | lifecycleScope ve coroutine | Veri tabanı işlemleri ekranı dondurmasın diye arka planda yapılıyor |
 | SpeechRecognizer | Konuşmayı yazıya dökmek için |
 | CameraX | Ön kamera görüntüsünü almak ve her kareyi analize göndermek için |
@@ -137,9 +139,9 @@ Sonuç "geçer" ya da puan olarak değil, tamamlanan ve uyarı verilen maddeler 
 | TensorFlow Lite (LiteRT) | Görüntü İşleme projesinde eğitilen duygu modelini cihazda, internetsiz çalıştırma |
 | ML Kit Text Recognition | CV kontrolünde PDF sayfasındaki yazıyı okuma; cihaz üstünde çalışıyor |
 | PdfDocument, PdfRenderer | CV'yi PDF olarak yazma ve seçilen PDF'i sayfa sayfa resme çevirme |
-| TextToSpeech | Sesli mülakatta görüşmecinin sorularını okumak için |
+| TextToSpeech | Kartlardaki soruları ve sesli mülakatta görüşmecinin sorularını okumak için |
 | AlarmManager, BroadcastReceiver, bildirimler | Mülakat hatırlatması için |
-| Groq API (HttpURLConnection, org.json) | İsteğe bağlı yapay zekâ geri bildirimi |
+| Groq API (HttpURLConnection, org.json) | İsteğe bağlı yapay zekâ özellikleri: prova geri bildirimi, örnek cevap, sesli mülakat ve CV yazma |
 | Material Components | Düğmeler, tarih seçici, ilerleme çubukları, yazı alanları |
 
 ## Dosyalar
@@ -172,9 +174,9 @@ Kotlin dosyaları `app/src/main/java/com/ayse/mulakatprova` klasöründe.
 | `Erisim` | Deneme ve Premium kuralları (hangi özellik açık) |
 | `UyelikActivity`, `OdemeActivity` | Üyelik ekranı ve demo ödeme ekranı |
 | `AjandaIcerik` | Hazırlık listesi, mülakat günü planı ve görüşmeciye sorulacak sorular |
-| `CvOlusturActivity`, `CvCizici` | CV sihirbazı, A4 çizimi, önizleme ve PDF/PNG kaydetme |
+| `CvOlusturActivity`, `CvCizici` | Adım adım CV formu, A4 çizimi, önizleme ve PDF/PNG kaydetme |
 | `DuyguAnalizci` | Görüntü İşleme projesindeki duygu modelini (TensorFlow Lite) çalıştıran sınıf |
-| `CvVerisi`, `CvArayuz`, `CvGizlilik`, `CvYazici` | CV bilgilerinin saklanması, sihirbazın ortak görünüm parçaları, yapay zekâ izin penceresi, internetsiz CV düzenleme kuralları |
+| `CvVerisi`, `CvArayuz`, `CvGizlilik`, `CvYazici` | CV bilgilerinin saklanması, CV formunun ortak görünüm parçaları, yapay zekâ izin penceresi, internetsiz CV düzenleme kuralları |
 | `CvKontrolActivity`, `CvAnalizi` | PDF'ten metin okuma ve sütun tespiti (PdfRenderer + ML Kit), kurallarla ATS kontrolü |
 | `Ekran` | Birden fazla ekranda kullanılan küçük yardımcı fonksiyonlar (kenar boşlukları, tarih yazımı, kategori renkleri) |
 
@@ -182,7 +184,7 @@ Kotlin dosyaları `app/src/main/java/com/ayse/mulakatprova` klasöründe.
 
 Uygulamayı gerçek bir ürün gibi düşünmek için ücretsiz ve ücretli kısım ayrımı ekledim. Soru kartlarının hepsi her zaman ücretsiz. Kameralı prova, Ayşe ile sesli mülakat ve yapay zekâ geri bildirimi Premium'a dahil.
 
-Bugün ekranındaki "7 gün ücretsiz dene" yazısına dokununca üyelik ekranı açılıyor. Kullanıcı deneme koşullarını kabul edip kart bilgisini giriyor ama o gün ücret çekilmiyor. 7 gün içinde iptal ederse hiç ücret alınmıyor; iptal etmezse deneme sonunda Premium'a geçiyor (159,99 TL). Sadece CV isteyenler için CV PDF ayrıca 60 TL.
+Bugün ekranındaki "7 gün ücretsiz dene" yazısına dokununca üyelik ekranı açılıyor. Kullanıcı deneme koşullarını kabul edip kart bilgisini giriyor ama o gün ücret çekilmiyor. 7 gün içinde iptal ederse hiç ücret alınmıyor; iptal etmezse deneme sonunda Premium'a geçiyor (159,99 TL). Sadece CV isteyenler için CV PDF ayrıca 59,99 TL.
 
 Ödeme tamamen demo: gerçek para alınmıyor, kart bilgisi hiçbir yere gönderilmiyor ve kaydedilmiyor, sadece biçimi kontrol ediliyor. Ekranda "Demo kartı kullan" düğmesi sahte bir test kartı dolduruyor. Sunumda akışı göstermek için üyelik ekranının altında "Denemeyi bitmiş göster" ve "Üyeliği sıfırla" düğmeleri var.
 
